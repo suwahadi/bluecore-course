@@ -1069,8 +1069,8 @@ a.contact-list__item:hover .contact-list__icon { background: var(--cyan); color:
 .badge--hot { background: var(--udang-tint); color: var(--udang-deep); }
 .home-pitch { margin-top: 28px; }
 .checkout-lead { margin-top: 8px; font-size: 16px; font-weight: 500; color: var(--laut); }
-.course-card__more { font-size: 14px; font-weight: 600; color: var(--laut); }
-.course-card:hover .course-card__more { text-decoration: underline; }
+.course-card__buy { margin-top: 4px; }
+.course-card:hover .course-card__buy { background: var(--bg-h); border-color: var(--bd-h); }
 
 .course-eyebrow { font-size: 14px; font-weight: 600; color: var(--laut); }
 .buybox__total { margin-top: 6px; color: var(--ink); }

@@ -75,7 +75,7 @@ it('puts the category on top, the brief labels under the title and invites a loo
         ->toContain('Handbook Bluecore')
         ->not->toContain('1 materi PDF')
         ->toContain('Akses selamanya')
-        ->toContain('<span class="course-card__more">Lihat isi kursus</span>');
+        ->toContain('<span class="btn btn--primary btn--block course-card__buy">BELI KURSUS</span>')->not->toContain('Lihat isi kursus');
 });
 
 it('leaves out the label row when a course has no brief labels', function () {
@@ -92,7 +92,7 @@ it('shows only the category without a level and no invite for owners', function 
 
     expect($html)->toContain('<span class="course-card__cat">Lele</span>')
         ->not->toContain('course-card__desc')
-        ->not->toContain('course-card__more');
+        ->not->toContain('course-card__buy');
 });
 
 it('names the only PDF and counts several', function () {

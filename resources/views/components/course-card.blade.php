@@ -44,7 +44,7 @@
             @endif
         </span>
         @unless ($owned)
-            <span class="course-card__more">Lihat isi kursus</span>
+            <span class="btn btn--primary btn--block course-card__buy">BELI KURSUS</span>
         @endunless
     </div>
 </a>
