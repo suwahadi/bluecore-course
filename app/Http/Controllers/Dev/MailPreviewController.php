@@ -35,7 +35,7 @@ class MailPreviewController extends Controller
     {
         $buyer = (new User)->forceFill(['id' => 1, 'name' => 'Sari Lestari', 'email' => 'sari@contoh.id', 'email_verified_at' => now()]);
         $admin = (new User)->forceFill(['id' => 2, 'name' => 'Admin Bluecore', 'email' => 'admin@contoh.id', 'email_verified_at' => now()]);
-        $course = (new Course)->forceFill(['id' => 1, 'title' => 'Budidaya Lele dalam Galon untuk Pemula', 'slug' => 'budidaya-lele-dalam-galon']);
+        $course = (new Course)->forceFill(['id' => 1, 'title' => 'Budidaya Lele dalam Galon', 'slug' => 'budidaya-lele-dalam-galon']);
         $order = fn (OrderStatus $status) => (new Order)->forceFill([
             'id' => 1,
             'uuid' => '9f3c2a10-5b7e-4c1d-8a2f-0e6b4d3c2a10',
