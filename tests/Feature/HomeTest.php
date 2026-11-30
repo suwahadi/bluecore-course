@@ -280,3 +280,7 @@ it('tags sample testimonials so visitors do not read them as real buyers', funct
     expect(substr_count($html, '<span class="badge testimonial__tag">Contoh</span>'))->toBe(1)
         ->and($html)->toMatch('#<span class="badge testimonial__tag">Contoh</span>\s*<blockquote>[^<]*</blockquote>\s*<figcaption><strong>Galih Pradipta</strong>#');
 });
+
+it('writes the default hero eyebrow in capitals like the brief', function () {
+    $this->get('/')->assertOk()->assertSee('<p class="hero__eyebrow">VIDEO GRATIS UNTUK PEMULA</p>', false);
+});

@@ -30,7 +30,7 @@ return [
     ],
     'hero_eyebrow' => [
         'type' => 'string',
-        'default' => 'Video gratis untuk pemula',
+        'default' => 'VIDEO GRATIS UNTUK PEMULA',
         'rules' => ['nullable', 'string', 'max:60'],
     ],
     'hero_title' => [
