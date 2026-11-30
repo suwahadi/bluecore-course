@@ -1,10 +1,10 @@
 @php
     use App\Support\Format;
 @endphp
-<x-layouts.app title="Kursus saya" :noindex="true">
+<x-layouts.app title="Kursus Saya" :noindex="true">
     <section class="section">
         <div class="wrap">
-            <div class="page-head"><h1>Kursus saya</h1></div>
+            <div class="page-head"><h1>Kursus Saya</h1></div>
             @if ($enrollments->isEmpty())
                 <x-empty-state message="Belum ada kursus. Kursus yang kamu beli muncul di sini.">
                     <a class="btn btn--brand" href="{{ route('courses.index') }}">Lihat kursus</a>

@@ -41,7 +41,7 @@ it('shows the order summary with the admin fee and total', function () {
         ->assertSeeText('Lele Galon')
         ->assertSeeText('Mulai dari satu galon.')
         ->assertSeeInOrder(['Harga kursus', 'Rp 150.000', 'Biaya admin', 'Rp 2.500', 'Total', 'Rp 152.500'])
-        ->assertSeeText('Bayar Rp 152.500')
+        ->assertSeeText('BAYAR Rp 152.500')
         ->assertSeeText('Selesaikan pembayaran dalam 24 jam. Setelah itu, pesanan akan kedaluwarsa dan perlu dibuat ulang. Makin cepat dibayar, makin cepat kamu bisa mulai menyiapkan galon.');
 });
 
@@ -162,8 +162,8 @@ it('lists what the buyer gets with the help contacts and the guarantee', functio
             'Kamu akan mendapatkan',
             'Bayar sekali, tanpa langganan.',
             'Pembayaran melalui halaman resmi Duitku: QRIS, transfer bank, dan e-wallet.',
-            'Kursus otomatis muncul di menu Kursus saya setelah pembayaran terverifikasi.',
-            'Bantuan akses melalui WhatsApp 081818182878 atau support@bluecore.co.id.',
+            'Kursus otomatis muncul di menu Kursus Saya setelah pembayaran terverifikasi.',
+            'Bantuan akses melalui WhatsApp 0818-1818-2878 atau support@bluecore.co.id.',
         ]);
 });
 

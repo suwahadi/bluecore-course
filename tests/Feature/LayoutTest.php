@@ -119,7 +119,7 @@ it('returns focus to the account button when its menu closes with Escape', funct
 it('shows the WhatsApp number in the WhatsApp row, not the phone number', function () {
     Settings::set(['whatsapp' => '6281211112222', 'phone' => '0215550000']);
 
-    $this->get('/')->assertSee('href="https://wa.me/6281211112222?text='.rawurlencode('Halo Bluecore Course, saya ingin bertanya.').'"', false)->assertSeeText('081211112222')->assertDontSeeText('0215550000');
+    $this->get('/')->assertSee('href="https://wa.me/6281211112222?text='.rawurlencode('Halo Bluecore Course, saya ingin bertanya.').'"', false)->assertSeeText('0812-1111-2222')->assertDontSeeText('0215550000');
 });
 
 it('shows social handles without query strings or fragments', function () {
@@ -171,10 +171,10 @@ it('sends guests to the free video from the header instead of the sign-up button
 
     $this->get('/_layout-probe')
         ->assertOk()
-        ->assertSee('<a href="'.url('/lele-pemula').'" class="btn btn--brand btn--small">Tonton video gratis</a>', false)
+        ->assertSee('<a href="'.url('/lele-pemula').'" class="btn btn--brand btn--small">TONTON VIDEO GRATIS</a>', false)
         ->assertDontSee('class="btn btn--brand btn--small">Daftar</a>', false);
 
-    $this->actingAs(User::factory()->create())->get('/_layout-probe')->assertDontSeeText('Tonton video gratis');
+    $this->actingAs(User::factory()->create())->get('/_layout-probe')->assertDontSeeText('TONTON VIDEO GRATIS')->assertSee('>Kursus Saya</a>', false);
 });
 
 it('adds the about page to the menu only once it is published', function () {

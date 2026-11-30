@@ -50,7 +50,7 @@ it('shows every panel with the PRD labels and help texts', function () {
         ->assertSeeText('Ditambahkan ke setiap pesanan kursus berbayar.')
         ->assertSeeText('Kursus ini tampil di hero beranda dan menjadi tujuan tombol BELI KURSUS SEKARANG.')
         ->assertSeeText('Otomatis: kursus terbit terbaru')
-        ->assertSeeText('Landing untuk tombol Tonton video gratis')
+        ->assertSeeText('Landing untuk tombol video gratis')
         ->assertSeeText('Tidak ada, sembunyikan tombol')
         ->assertDontSee('name="lead_magnet_youtube_url"', false)
         ->assertSee('placeholder="G-XXXXXXXXXX"', false)

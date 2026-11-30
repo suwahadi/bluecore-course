@@ -35,7 +35,7 @@
             @else
                 <a href="{{ url('/login') }}" @if (request()->is('login')) aria-current="page" @endif>Masuk</a>
                 @if ($freeVideoUrl)
-                    <a href="{{ $freeVideoUrl }}" class="btn btn--brand btn--small">Tonton video gratis</a>
+                    <a href="{{ $freeVideoUrl }}" class="btn btn--brand btn--small">TONTON VIDEO GRATIS</a>
                 @else
                     <a href="{{ url('/register') }}" class="btn btn--brand btn--small">Daftar</a>
                 @endif
@@ -61,7 +61,7 @@
         @else
             <a href="{{ url('/login') }}">Masuk</a>
             @if ($freeVideoUrl)
-                <a href="{{ $freeVideoUrl }}" class="btn btn--brand btn--small">Tonton video gratis</a>
+                <a href="{{ $freeVideoUrl }}" class="btn btn--brand btn--small">TONTON VIDEO GRATIS</a>
             @else
                 <a href="{{ url('/register') }}" class="btn btn--brand btn--small">Daftar</a>
             @endif

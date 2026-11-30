@@ -33,7 +33,7 @@
                         <ul class="checkout-gets">
                             <li><x-icon name="check" :size="16" />Bayar sekali, tanpa langganan.</li>
                             <li><x-icon name="check" :size="16" />Pembayaran melalui halaman resmi Duitku: QRIS, transfer bank, dan e-wallet.</li>
-                            <li><x-icon name="check" :size="16" />Kursus otomatis muncul di menu Kursus saya setelah pembayaran terverifikasi.</li>
+                            <li><x-icon name="check" :size="16" />Kursus otomatis muncul di menu Kursus Saya setelah pembayaran terverifikasi.</li>
                             @if ($helpContacts)
                                 <li><x-icon name="check" :size="16" />Bantuan akses melalui {{ implode(' atau ', $helpContacts) }}.</li>
                             @endif
@@ -50,7 +50,7 @@
                         <div class="summary-line summary-line--total"><span>Total</span><span class="num">{{ Format::rupiah($total) }}</span></div>
                     </div>
                     <x-form :action="route('checkout.store', $course)">
-                        <button type="submit" class="btn btn--primary btn--block">Bayar {{ Format::rupiah($total) }}</button>
+                        <button type="submit" class="btn btn--primary btn--block">BAYAR {{ Format::rupiah($total) }}</button>
                     </x-form>
                     <p class="muted small checkout-note">Selesaikan pembayaran dalam {{ $deadline }}. Setelah itu, pesanan akan kedaluwarsa dan perlu dibuat ulang. Makin cepat dibayar, makin cepat kamu bisa mulai menyiapkan galon.</p>
                 </aside>

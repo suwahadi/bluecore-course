@@ -45,7 +45,7 @@ class SiteHeader extends Component
         }
 
         if ($this->user) {
-            $links[] = ['path' => '/my-courses', 'label' => 'Kursus saya'];
+            $links[] = ['path' => '/my-courses', 'label' => 'Kursus Saya'];
         }
 
         if ($this->user?->isAdmin()) {

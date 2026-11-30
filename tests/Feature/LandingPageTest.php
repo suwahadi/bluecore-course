@@ -171,3 +171,11 @@ it('sends guests on an open landing to sign up before the checkout', function ()
     $this->get('/lele-pemula')
         ->assertSee('<a class="btn btn--primary btn--block" href="'.url('/register?next='.urlencode('/courses/lele-galon/checkout')).'">BELI KURSUS SEKARANG</a>', false);
 });
+
+it('puts the upsell right under the video player, before the title', function () {
+    landingPage(['requires_signup' => false]);
+    Course::factory()->published()->create(['title' => 'Lele Galon']);
+
+    $this->get('/lele-pemula')->assertOk()
+        ->assertSeeInOrder(['data-player data-video-id="M7lc1UVf-VE"', 'Lanjutan dari video gratis', 'BELI KURSUS SEKARANG', '<h1>Lele untuk Pemula</h1>'], false);
+});

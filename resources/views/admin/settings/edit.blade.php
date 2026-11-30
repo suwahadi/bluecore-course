@@ -73,7 +73,7 @@
         <section class="panel">
             <h2 class="panel-title">Video gratis</h2>
             <div class="form-grid form-grid--2">
-                <x-field name="free_video_page_id" label="Landing untuk tombol Tonton video gratis" type="select" :options="['' => 'Tidak ada, sembunyikan tombol'] + $landingPages" :value="$settings['free_video_page_id']" help="Buat landing di menu Halaman dengan mengisi Tautan YouTube." />
+                <x-field name="free_video_page_id" label="Landing untuk tombol video gratis" type="select" :options="['' => 'Tidak ada, sembunyikan tombol'] + $landingPages" :value="$settings['free_video_page_id']" help="Buat landing di menu Halaman dengan mengisi Tautan YouTube." />
             </div>
         </section>
 

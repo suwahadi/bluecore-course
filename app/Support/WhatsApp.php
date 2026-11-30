@@ -16,6 +16,8 @@ class WhatsApp
 
     public static function display(string $number): string
     {
-        return '0'.substr($number, 2);
+        $local = '0'.substr($number, 2);
+
+        return implode('-', array_filter([substr($local, 0, 4), substr($local, 4, 4), substr($local, 8)]));
     }
 }

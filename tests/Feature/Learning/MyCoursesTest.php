@@ -41,7 +41,7 @@ it('lists owned courses by last access, never opened last', function () {
     $this->actingAs($this->user)->get('/my-courses')
         ->assertOk()
         ->assertSee('<meta name="robots" content="noindex', false)
-        ->assertSee('<h1>Kursus saya</h1>', false)
+        ->assertSee('<h1>Kursus Saya</h1>', false)
         ->assertSeeInOrder(['Kursus Baru', 'Kursus Lama', 'Belum Dibuka'])
         ->assertDontSeeText('Milik Orang Lain');
 });

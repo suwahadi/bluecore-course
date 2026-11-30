@@ -14,7 +14,7 @@ it('shows the contact details from the settings', function () {
     $this->get('/contact')
         ->assertOk()
         ->assertSee('<h1>Kontak</h1>', false)
-        ->assertSeeInOrder(['Bogor', '0251 123456', '081818182878', 'support@bluecore.co.id'])
+        ->assertSeeInOrder(['Bogor', '0251 123456', '0818-1818-2878', 'support@bluecore.co.id'])
         ->assertSee('href="tel:0251123456"', false)
         ->assertSee('href="https://wa.me/6281818182878?text='.rawurlencode('Halo Bluecore Course, saya ingin bertanya.').'"', false)
         ->assertSee('href="mailto:support@bluecore.co.id"', false);
