@@ -41,7 +41,7 @@ it('lays out the order breakdown as a table with the total emphasised', function
 });
 
 it('shows the paid order and the admin details as tables', function () {
-    expect(previewHtml('payment-succeeded'))->toMatch('/class="summary".*Kursus.*Budidaya Lele dalam Galon.*Total dibayar.*Rp 151\.500/s');
+    expect(previewHtml('payment-succeeded'))->toMatch('/class="summary".*Kursus.*Budidaya Lele dalam Galon untuk Pemula.*Total dibayar.*Rp 151\.500/s');
     expect(previewHtml('admin-order-paid'))->toMatch('/class="summary".*Pembeli.*Sari Lestari.*sari@contoh\.id.*Kursus.*Metode bayar.*ShopeePay.*Total.*Rp 151\.500/s');
 });
 

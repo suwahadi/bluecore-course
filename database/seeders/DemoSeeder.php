@@ -20,7 +20,7 @@ class DemoSeeder extends Seeder
     private const CATEGORIES = [['Lele', 1], ['Nila', 2], ['Ikan Hias', 3]];
 
     private const COURSES = [
-        ['Budidaya Lele dalam Galon', 'Lele', 149000, 199000, true, ['Menyiapkan galon', 'Memilih benih', 'Pakan harian', 'Merawat air', 'Panen pertama']],
+        ['Budidaya Lele dalam Galon untuk Pemula', 'Lele', 149000, 199000, true, ['Menyiapkan galon', 'Memilih benih', 'Pakan harian', 'Merawat air', 'Panen pertama']],
         ['Nila Merah untuk Pemula', 'Nila', 129000, null, true, ['Kenali nila merah', 'Galon dan aerasi', 'Pakan dan jadwal', 'Panen dan sortir']],
         ['Cupang Hias di Rumah', 'Ikan Hias', 99000, 149000, true, ['Memilih indukan', 'Wadah dan air', 'Pembenihan']],
         ['Menjual Hasil Panen', 'Lele', 79000, null, true, ['Menghitung modal', 'Mencari pembeli', 'Mengemas ikan hidup']],
