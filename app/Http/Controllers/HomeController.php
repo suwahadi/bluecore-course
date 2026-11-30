@@ -19,6 +19,7 @@ class HomeController extends Controller
         $faq = Page::query()->published()->where('system_key', 'faq')->first();
         $featured = $courses->featured();
         $checkoutPath = $featured ? '/courses/'.$featured->slug.'/checkout' : null;
+        $freeVideo = FreeVideo::page();
 
         return view('home', [
             'featured' => $featured,
@@ -31,7 +32,8 @@ class HomeController extends Controller
             'latest' => $latest,
             'owned' => $courses->ownedProgress($request->user(), $latest),
             'testimonials' => Testimonial::query()->visible()->ordered()->get(),
-            'freeVideoUrl' => FreeVideo::url(),
+            'freeVideo' => $freeVideo,
+            'freeVideoUrl' => $freeVideo ? url('/'.$freeVideo->slug) : null,
             'faq' => $faq,
             'faqItems' => $faq?->faqItems() ?? [],
         ]);

@@ -284,3 +284,30 @@ it('tags sample testimonials so visitors do not read them as real buyers', funct
 it('writes the default hero eyebrow in capitals like the brief', function () {
     $this->get('/')->assertOk()->assertSee('<p class="hero__eyebrow">VIDEO GRATIS UNTUK PEMULA</p>', false);
 });
+
+it('previews the free video beside the hero copy with both buttons side by side', function () {
+    $course = featuredCourse();
+    $landing = App\Models\Page::factory()->create(['title' => 'Kenapa Pengeluaran Budidaya Sering Membengkak?', 'slug' => 'lele-pemula', 'youtube_url' => 'https://youtu.be/M7lc1UVf-VE']);
+    Settings::set(['free_video_page_id' => $landing->id]);
+    $buy = url('/register?next='.urlencode('/courses/'.$course->slug.'/checkout'));
+
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)->toMatch('#<div class="btn-pair hero__cta">\s*<a class="btn btn--primary" href="'.preg_quote(url('/lele-pemula'), '#').'">NONTON GRATIS</a>\s*<a class="btn btn--soft" href="'.preg_quote($buy, '#').'">BELI KURSUS SEKARANG</a>\s*</div>#')
+        ->toContain('<ul class="meta-list hero__facts">')
+        ->toContain('<a class="hero-video" href="'.url('/lele-pemula').'" aria-label="Tonton video gratis: Kenapa Pengeluaran Budidaya Sering Membengkak?">')
+        ->toContain('src="https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg"')
+        ->toContain('<strong class="hero-video__title">Kenapa Pengeluaran Budidaya Sering Membengkak?</strong>')
+        ->not->toContain('class="hero-player"');
+});
+
+it('keeps a single hero button when there is no course to buy', function () {
+    $landing = App\Models\Page::factory()->create(['slug' => 'lele-pemula', 'youtube_url' => 'https://youtu.be/M7lc1UVf-VE']);
+    Settings::set(['free_video_page_id' => $landing->id]);
+
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)->toContain('<div class="hero__cta">')
+        ->not->toContain('btn-pair hero__cta')
+        ->toContain('class="hero-video"');
+});

@@ -17,15 +17,33 @@
                 @if (filled($heroSubtitle))
                     <p class="hero__subtitle">{{ $heroSubtitle }}</p>
                 @endif
-                <div class="hero__cta">
-                    @if ($freeVideoUrl)
+                @if ($freeVideoUrl && $buyUrl)
+                    <div class="btn-pair hero__cta">
                         <a class="btn btn--primary" href="{{ $freeVideoUrl }}">NONTON GRATIS</a>
-                    @else
-                        <a class="btn btn--primary" href="{{ $courseUrl }}">Lihat kursus</a>
-                    @endif
-                </div>
+                        <a class="btn btn--soft" href="{{ $buyUrl }}">BELI KURSUS SEKARANG</a>
+                    </div>
+                @else
+                    <div class="hero__cta">
+                        <a class="btn btn--primary" href="{{ $freeVideoUrl ?? $courseUrl }}">{{ $freeVideoUrl ? 'NONTON GRATIS' : 'Lihat kursus' }}</a>
+                    </div>
+                @endif
+                @if ($featured)
+                    <x-course-meta :course="$featured" class="hero__facts" />
+                @endif
             </div>
-            @if ($featured)
+            @if ($freeVideo)
+                <a class="hero-video" href="{{ $freeVideoUrl }}" aria-label="Tonton video gratis: {{ $freeVideo->title }}">
+                    <span class="hero-video__screen">
+                        <img src="https://i.ytimg.com/vi/{{ $freeVideo->videoId() }}/hqdefault.jpg" alt="" width="480" height="360">
+                        <span class="hero-video__play"><x-icon name="play" :size="30" :solid="true" /></span>
+                    </span>
+                    <span class="hero-video__body">
+                        <span class="hero-video__label">Video gratis</span>
+                        <strong class="hero-video__title">{{ $freeVideo->title }}</strong>
+                        <span class="hero-video__note">Daftar gratis pakai email. Bisa ditonton ulang kapan saja.</span>
+                    </span>
+                </a>
+            @elseif ($featured)
                 <x-hero-player :course="$featured" />
             @endif
         </div>
