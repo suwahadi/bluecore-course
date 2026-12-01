@@ -133,7 +133,7 @@ it('frames the landing content in the same panel as the static pages', function 
 
     $html = $this->get('/lele-pemula')->assertOk()->getContent();
 
-    expect($html)->toMatch('#<h1>Lele untuk Pemula</h1>\s*<article class="panel panel--prose prose">\s*<h2>Mulai</h2>#');
+    expect($html)->toMatch('#<h1>Lele untuk Pemula</h1>\s*<div class="panel panel--prose free-video__panel">\s*<div class="free-video__text">\s*<article class="prose">\s*<h2>Mulai</h2>#');
 });
 
 it('sells the featured course after the content with the upsell copy', function () {
@@ -187,4 +187,15 @@ it('goes from the video straight to the title and closes with the course thumbna
             '<img class="thumb thumb--rounded" src="'.Storage::disk('public')->url('courses/sampul.webp').'" alt="Thumbnail Lele Galon"',
             'BELI KURSUS SEKARANG',
         ], false);
+});
+
+it('keeps the closing line and the buy box inside the content panel instead of a new section', function () {
+    landingPage(['requires_signup' => false, 'upsell_content' => 'Di kursus lengkap bongkar rahasia pembudidaya sukses!']);
+    Course::factory()->published()->create(['title' => 'Lele Galon']);
+
+    $html = $this->get('/lele-pemula')->assertOk()->getContent();
+
+    expect($html)->toMatch('#<div class="panel panel--prose free-video__panel free-video__panel--buy">\s*<div class="free-video__text">\s*<article class="prose">.*?</article>\s*<div class="free-video__pitch prose">\s*<p>Di kursus lengkap bongkar rahasia pembudidaya sukses!</p>\s*</div>\s*</div>\s*<div class="upsell__cta">#s')
+        ->not->toContain('upsell--closing')
+        ->and(substr_count($html, 'class="panel'))->toBe(1);
 });

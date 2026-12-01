@@ -14,39 +14,45 @@
         @endif
         <div class="free-video__copy">
             <h1>{{ $page->title }}</h1>
-            @if ($html)
-                <article class="panel panel--prose prose">{!! $html !!}</article>
+            @if ($html || $upsellCourse)
+                <div @class(['panel panel--prose free-video__panel', 'free-video__panel--buy' => $upsellCourse])>
+                    <div class="free-video__text">
+                        @if ($html)
+                            <article class="prose">{!! $html !!}</article>
+                        @endif
+                        @if ($upsellCourse)
+                            <div class="free-video__pitch prose">
+                                @if ($upsellHtml)
+                                    {!! $upsellHtml !!}
+                                @else
+                                    <h2>{{ $upsellCourse->title }}</h2>
+                                    @if (filled($upsellCourse->short_description))
+                                        <p>{{ $upsellCourse->short_description }}</p>
+                                    @endif
+                                @endif
+                            </div>
+                        @endif
+                    </div>
+                    @if ($upsellCourse)
+                        <div class="upsell__cta">
+                            @if ($upsellCourse->thumbnail_path)
+                                <img class="thumb thumb--rounded" src="{{ Storage::disk('public')->url($upsellCourse->thumbnail_path) }}" alt="Thumbnail {{ $upsellCourse->title }}" width="1200" height="675" loading="lazy">
+                            @else
+                                <x-thumbnail-placeholder :title="$upsellCourse->title" class="thumb--rounded" />
+                            @endif
+                            @if ($ownsUpsell)
+                                <a class="btn btn--primary btn--block" href="{{ route('learn.index', $upsellCourse) }}">Lanjutkan belajar</a>
+                            @else
+                                @php($upsellCheckout = '/courses/'.$upsellCourse->slug.'/checkout')
+                                <a class="btn btn--primary btn--block" href="{{ auth()->check() ? url($upsellCheckout) : url('/register?next='.urlencode($upsellCheckout)) }}">BELI KURSUS SEKARANG</a>
+                                <a class="upsell__link" href="{{ route('courses.show', $upsellCourse) }}#daftar-video">Lihat isi {{ $upsellCourse->segments_count }} bab</a>
+                                <p class="upsell__price">{{ \App\Support\Format::rupiah($upsellCourse->price) }} • Bayar sekali, akses selamanya</p>
+                                <p class="buybox__urgency">Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!</p>
+                            @endif
+                        </div>
+                    @endif
+                </div>
             @endif
         </div>
-        @if ($upsellCourse)
-            <div class="panel upsell upsell--closing">
-                <div class="upsell__copy">
-                    @if ($upsellHtml)
-                        <div class="prose">{!! $upsellHtml !!}</div>
-                    @else
-                        <h2>{{ $upsellCourse->title }}</h2>
-                        @if (filled($upsellCourse->short_description))
-                            <p>{{ $upsellCourse->short_description }}</p>
-                        @endif
-                    @endif
-                </div>
-                <div class="upsell__cta">
-                    @if ($upsellCourse->thumbnail_path)
-                        <img class="thumb thumb--rounded" src="{{ Storage::disk('public')->url($upsellCourse->thumbnail_path) }}" alt="Thumbnail {{ $upsellCourse->title }}" width="1200" height="675" loading="lazy">
-                    @else
-                        <x-thumbnail-placeholder :title="$upsellCourse->title" class="thumb--rounded" />
-                    @endif
-                    @if ($ownsUpsell)
-                        <a class="btn btn--primary btn--block" href="{{ route('learn.index', $upsellCourse) }}">Lanjutkan belajar</a>
-                    @else
-                        @php($upsellCheckout = '/courses/'.$upsellCourse->slug.'/checkout')
-                        <a class="btn btn--primary btn--block" href="{{ auth()->check() ? url($upsellCheckout) : url('/register?next='.urlencode($upsellCheckout)) }}">BELI KURSUS SEKARANG</a>
-                        <a class="upsell__link" href="{{ route('courses.show', $upsellCourse) }}#daftar-video">Lihat isi {{ $upsellCourse->segments_count }} bab</a>
-                        <p class="upsell__price">{{ \App\Support\Format::rupiah($upsellCourse->price) }} • Bayar sekali, akses selamanya</p>
-                        <p class="buybox__urgency">Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!</p>
-                    @endif
-                </div>
-            </div>
-        @endif
     </div>
 </section>
