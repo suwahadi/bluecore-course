@@ -50,5 +50,5 @@
     @if ($disclaimer)
         <p class="site-footer__disclaimer">{{ $disclaimer }}</p>
     @endif
-    <p class="site-footer__bottom">&copy; {{ now()->year }} {{ $owner }}. Hak cipta dilindungi. Pembayaran diproses oleh Duitku.</p>
+    <p class="site-footer__bottom">Copyright &copy; {{ now()->year }} {{ $owner }}. Hak cipta dilindungi.</p>
 </footer>

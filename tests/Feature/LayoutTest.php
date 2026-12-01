@@ -202,7 +202,7 @@ it('closes the footer with the tagline, disclaimer and company copyright but kee
     expect($footer)->toContain('<p class="site-footer__tagline">Naik Kelas Bersama Bluecore</p>')
         ->not->toContain('Belajar budidaya lebih terarah.')
         ->toContain('<p class="site-footer__disclaimer">Hasil budidaya setiap peserta dapat berbeda.</p>')
-        ->toContain('&copy; '.now()->year.' PT Bluecore Akuakultur Indonesia. Hak cipta dilindungi. Pembayaran diproses oleh Duitku.');
+        ->toContain('<p class="site-footer__bottom">Copyright &copy; '.now()->year.' PT Bluecore Akuakultur Indonesia. Hak cipta dilindungi.</p>')->not->toContain('Duitku');
 });
 
 it('falls back to the site name in the copyright without a company name and shows no disclaimer by default', function () {
@@ -210,7 +210,7 @@ it('falls back to the site name in the copyright without a company name and show
 
     $footer = strstr($this->get('/_layout-probe')->getContent(), '<footer');
 
-    expect($footer)->toContain('&copy; '.now()->year.' Bluecore Course. Hak cipta dilindungi.')
+    expect($footer)->toContain('<p class="site-footer__bottom">Copyright &copy; '.now()->year.' Bluecore Course. Hak cipta dilindungi.</p>')
         ->not->toContain('site-footer__disclaimer');
 });
 
