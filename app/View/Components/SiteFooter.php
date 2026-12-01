@@ -22,7 +22,6 @@ class SiteFooter extends Component
 
     public ?string $slogan;
 
-    public ?string $description;
 
     public ?string $disclaimer;
 
@@ -40,7 +39,6 @@ class SiteFooter extends Component
     {
         $this->siteName = (string) Settings::get('site_name');
         $this->slogan = Settings::get('site_slogan');
-        $this->description = Settings::get('site_description');
         $this->disclaimer = Settings::get('footer_disclaimer');
         $this->owner = Settings::get('company_name') ?: $this->siteName;
         $this->links = $this->navigationLinks(Cache::rememberForever(Page::FOOTER_CACHE_KEY, fn () => Page::query()

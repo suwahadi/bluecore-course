@@ -41,10 +41,6 @@ Untuk kendala akses dan pembayaran, hubungi WhatsApp 0818-1818-2878 atau support
 
 Daftar atau masuk untuk menonton video gratis. Untuk kursus, selesaikan pembayaran melalui Duitku dalam 24 jam. Setelah terverifikasi, kursus akan terbuka otomatis di akunmu dan bisa dibuka dari HP atau laptop.
 
-### Apakah tersedia garansi atau refund?
-
-Karena materi digital langsung terbuka setelah pembayaran, ketentuan pengembalian dana dapat dilihat di [Syarat & Ketentuan](/terms-and-condition).
-
 ### Apakah kursus ini menjamin keuntungan?
 
 Tidak ada hasil budidaya yang dapat dijamin. Hasil dipengaruhi jumlah ikan yang bertahan hidup, efisiensi pakan, kualitas air, perawatan, dan kondisi saat praktik. Kursus ini membantumu memahami faktor-faktor tersebut dan mengevaluasinya menggunakan data.

@@ -25,7 +25,7 @@ it('puts the eyebrow, title, subtitle and the free video button in the hero', fu
     Settings::set([
         'hero_eyebrow' => 'Video gratis untuk pemula',
         'hero_title' => 'Keuntungan Maksimal Sejak Panen Pertama.',
-        'hero_subtitle' => 'Hitung Perhitungan Lengkapnya di Video Gratis Ini.',
+        'hero_subtitle' => 'Nonton Video Gratis Ini Agar Budidaya Tidak Rugi',
         'free_video_page_id' => $landing->id,
     ]);
 
@@ -34,7 +34,7 @@ it('puts the eyebrow, title, subtitle and the free video button in the hero', fu
         ->assertSeeInOrder([
             '<p class="hero__eyebrow">Video gratis untuk pemula</p>',
             '<h1>Keuntungan Maksimal Sejak Panen Pertama.</h1>',
-            '<p class="hero__subtitle">Hitung Perhitungan Lengkapnya di Video Gratis Ini.</p>',
+            '<p class="hero__subtitle">Nonton Video Gratis Ini Agar Budidaya Tidak Rugi</p>',
             '<a class="btn btn--primary" href="'.url('/lele-pemula').'">NONTON GRATIS</a>',
         ], false);
 });

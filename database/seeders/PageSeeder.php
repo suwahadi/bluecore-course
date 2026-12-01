@@ -23,7 +23,7 @@ class PageSeeder extends Seeder
                 'title' => $title,
                 'slug' => $slug,
                 'content' => $content,
-                'is_published' => true,
+                'is_published' => $key !== 'about',
                 'show_in_footer' => true,
                 'sort_order' => self::FOOTER_ORDER[$key],
             ]);

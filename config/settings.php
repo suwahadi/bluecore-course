@@ -25,7 +25,7 @@ return [
     ],
     'footer_disclaimer' => [
         'type' => 'string',
-        'default' => 'Hasil budidaya setiap peserta dapat berbeda, bergantung pada bibit, pakan, kualitas air, cuaca, dan perawatan. Materi bersifat edukasi dan tidak menjamin hasil panen atau keuntungan tertentu. Contoh hitungan bersifat ilustrasi.',
+        'default' => null,
         'rules' => ['nullable', 'string', 'max:600'],
     ],
     'hero_eyebrow' => [
@@ -40,7 +40,7 @@ return [
     ],
     'hero_subtitle' => [
         'type' => 'string',
-        'default' => 'Hitung Perhitungan Lengkapnya di Video Gratis Ini.',
+        'default' => 'Nonton Video Gratis Ini Agar Budidaya Tidak Rugi',
         'rules' => ['nullable', 'string', 'max:200'],
     ],
     'home_courses_text' => [

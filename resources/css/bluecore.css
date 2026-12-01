@@ -1093,9 +1093,11 @@ a.contact-list__item:hover .contact-list__icon { background: var(--cyan); color:
 .upsell__link { font-weight: 500; }
 .upsell__price { font-size: 15px; font-weight: 600; color: var(--laut-deep); }
 .upsell__cta .buybox__urgency { margin-top: 0; }
-.upsell--player { padding: 24px 28px; }
-.upsell--player .upsell__cta { padding: 20px; border-radius: var(--radius-m); background: var(--kolam); }
-@media (max-width: 559px) { .upsell--player { padding: 20px 18px; } }
+.upsell--closing { padding: 24px 28px; align-items: center; }
+.upsell--closing .upsell__copy .prose > :first-child { margin-top: 0; }
+.upsell--closing .upsell__copy .prose p { font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px); font-weight: 700; line-height: 1.3; color: var(--laut-deep); }
+.upsell--closing .upsell__cta { padding: 20px; border-radius: var(--radius-m); background: var(--kolam); }
+@media (max-width: 559px) { .upsell--closing { padding: 20px 18px; } }
 
 .faq__list { max-width: 860px; margin-top: 20px; display: grid; gap: 10px; }
 .faq__item { border: 1px solid var(--line-soft); border-radius: var(--radius-m); background: var(--putih); }

@@ -5,9 +5,6 @@
             @if ($slogan)
                 <p class="site-footer__tagline">{{ $slogan }}</p>
             @endif
-            @if ($description)
-                <p class="muted small mt-1.5 max-w-[40ch]">{{ $description }}</p>
-            @endif
         </div>
         <div>
             <h2 class="site-footer__title">Navigasi</h2>

@@ -30,10 +30,7 @@ Syarat & Ketentuan ini mengatur penggunaan Bluecore Course di course.bluecore.co
 
 ## Pengembalian dana
 
-- Pada dasarnya semua pembelian bersifat final dan dana tidak dapat dikembalikan.
-- Pengecualian: jika kursus yang sudah kamu bayar tidak bisa diakses karena kesalahan di sistem kami, misalnya server mati atau gangguan pada website, dan kami tidak dapat memulihkannya dalam 7 hari sejak kamu melaporkannya, kamu berhak meminta pengembalian dana sebesar total yang kamu bayar.
-- Pengecualian ini tidak berlaku untuk gangguan di sisimu, seperti koneksi internet, perangkat, atau browser, dan tidak berlaku untuk akun yang ditangguhkan karena melanggar ketentuan ini.
-- Laporkan gangguan dan ajukan permintaan ke support@bluecore.co.id dari email yang terdaftar, dengan menyertakan nomor pesanan. Jika disetujui, dana ditransfer ke rekening yang kamu sebutkan paling lama 14 hari kerja setelah persetujuan, dan akses ke kursus tersebut ditutup.
+Semua pembelian bersifat final dan dana tidak dapat dikembalikan.
 
 ## Hak cipta
 

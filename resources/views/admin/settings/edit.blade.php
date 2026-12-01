@@ -5,7 +5,7 @@
             <div class="form-grid form-grid--2">
                 <x-field name="site_name" label="Nama situs" :value="$settings['site_name']" required maxlength="60" />
                 <x-field name="site_slogan" label="Slogan (di bawah nama situs pada logo dan footer)" :value="$settings['site_slogan']" maxlength="120" />
-                <x-field name="site_description" label="Deskripsi singkat (footer dan meta)" type="textarea" :value="$settings['site_description']" :full="true" rows="3" maxlength="300" />
+                <x-field name="site_description" label="Deskripsi singkat (meta)" type="textarea" :value="$settings['site_description']" :full="true" rows="3" maxlength="300" />
                 <x-field name="company_name" label="Nama perusahaan untuk hak cipta" :value="$settings['company_name']" help="Kosongkan untuk memakai nama situs." maxlength="120" />
                 <x-field name="footer_disclaimer" label="Disclaimer di footer" type="textarea" :value="$settings['footer_disclaimer']" :full="true" rows="3" maxlength="600" />
                 <div class="logo-field field--full">

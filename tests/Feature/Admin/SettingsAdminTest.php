@@ -38,7 +38,7 @@ it('shows every panel with the PRD labels and help texts', function () {
         ->assertOk()
         ->assertSeeInOrder(['Identitas', 'Kontak', 'Sosial', 'Marketplace', 'Pembayaran', 'Beranda', 'Video gratis', 'Pelacakan'])
         ->assertSeeText('Slogan (di bawah nama situs pada logo dan footer)')
-        ->assertSeeText('Deskripsi singkat (footer dan meta)')
+        ->assertSeeText('Deskripsi singkat (meta)')
         ->assertSeeText('Nama perusahaan untuk hak cipta')
         ->assertSeeText('Kosongkan untuk memakai nama situs.')
         ->assertSeeText('Disclaimer di footer')

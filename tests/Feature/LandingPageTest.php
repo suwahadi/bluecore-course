@@ -4,6 +4,7 @@ use App\Models\Course;
 use App\Models\Page;
 use App\Models\User;
 use Database\Seeders\PageSeeder;
+use Illuminate\Support\Facades\Storage;
 
 function landingPage(array $attributes = []): Page
 {
@@ -31,8 +32,9 @@ it('plays the video for signed-in users, verified or not', function () {
         ->assertSee('<h2>Mulai</h2>', false)
         ->assertSee('<li>Galon bersih</li>', false)
         ->assertDontSee('<b>tebal</b>', false)
-        ->assertSeeText('Lanjutan dari video gratis')
+        ->assertDontSeeText('Lanjutan dari video gratis')
         ->assertSee('<h2>Lele Galon</h2>', false)
+        ->assertSee('aria-label="Thumbnail Lele Galon"', false)
         ->assertSee('<a class="btn btn--primary btn--block" href="'.url('/courses/'.Course::first()->slug.'/checkout').'">BELI KURSUS SEKARANG</a>', false)
         ->assertSee('href="'.route('courses.show', Course::first()).'#daftar-video">Lihat isi 4 bab</a>', false)
         ->assertSeeText('Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!')
@@ -134,7 +136,7 @@ it('frames the landing content in the same panel as the static pages', function 
     expect($html)->toMatch('#<h1>Lele untuk Pemula</h1>\s*<article class="panel panel--prose prose">\s*<h2>Mulai</h2>#');
 });
 
-it('sells the featured course under the video with the upsell copy', function () {
+it('sells the featured course after the content with the upsell copy', function () {
     landingPage(['requires_signup' => false, 'upsell_content' => "## Rencanamu Rp18.200 per Kilo\n\n- Kenapa bibit sehat bisa stres?\n\n<b>x</b>"]);
     $course = Course::factory()->published()->create(['title' => 'Lele Galon', 'price' => 149000]);
     App\Support\Settings::set(['featured_course_id' => $course->id]);
@@ -161,7 +163,7 @@ it('lets owners continue the course instead of buying it again', function () {
 it('skips the upsell when no course is published', function () {
     landingPage(['requires_signup' => false]);
 
-    $this->get('/lele-pemula')->assertOk()->assertDontSeeText('Lanjutan dari video gratis');
+    $this->get('/lele-pemula')->assertOk()->assertDontSee('upsell', false)->assertDontSeeText('BELI KURSUS SEKARANG');
 });
 
 it('sends guests on an open landing to sign up before the checkout', function () {
@@ -172,10 +174,17 @@ it('sends guests on an open landing to sign up before the checkout', function ()
         ->assertSee('<a class="btn btn--primary btn--block" href="'.url('/register?next='.urlencode('/courses/lele-galon/checkout')).'">BELI KURSUS SEKARANG</a>', false);
 });
 
-it('puts the upsell right under the video player, before the title', function () {
-    landingPage(['requires_signup' => false]);
-    Course::factory()->published()->create(['title' => 'Lele Galon']);
+it('goes from the video straight to the title and closes with the course thumbnail above the buy button', function () {
+    landingPage(['requires_signup' => false, 'upsell_content' => 'Di kursus lengkap bongkar rahasia pembudidaya sukses!']);
+    Course::factory()->published()->create(['title' => 'Lele Galon', 'thumbnail_path' => 'courses/sampul.webp']);
 
     $this->get('/lele-pemula')->assertOk()
-        ->assertSeeInOrder(['data-player data-video-id="M7lc1UVf-VE"', 'Lanjutan dari video gratis', 'BELI KURSUS SEKARANG', '<h1>Lele untuk Pemula</h1>'], false);
+        ->assertSeeInOrder([
+            'data-player data-video-id="M7lc1UVf-VE"',
+            '<h1>Lele untuk Pemula</h1>',
+            '<li>Galon bersih</li>',
+            '<p>Di kursus lengkap bongkar rahasia pembudidaya sukses!</p>',
+            '<img class="thumb thumb--rounded" src="'.Storage::disk('public')->url('courses/sampul.webp').'" alt="Thumbnail Lele Galon"',
+            'BELI KURSUS SEKARANG',
+        ], false);
 });

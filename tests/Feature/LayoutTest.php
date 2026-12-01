@@ -189,7 +189,7 @@ it('adds the about page to the menu only once it is published', function () {
         ->assertSeeText('Tentang Bluecore');
 });
 
-it('closes the footer with the tagline, disclaimer and company copyright', function () {
+it('closes the footer with the tagline, disclaimer and company copyright but keeps the site description for meta only', function () {
     Settings::set([
         'site_slogan' => 'Naik Kelas Bersama Bluecore',
         'site_description' => 'Belajar budidaya lebih terarah.',
@@ -200,13 +200,13 @@ it('closes the footer with the tagline, disclaimer and company copyright', funct
     $footer = strstr($this->get('/_layout-probe')->assertOk()->getContent(), '<footer');
 
     expect($footer)->toContain('<p class="site-footer__tagline">Naik Kelas Bersama Bluecore</p>')
-        ->toContain('Belajar budidaya lebih terarah.')
+        ->not->toContain('Belajar budidaya lebih terarah.')
         ->toContain('<p class="site-footer__disclaimer">Hasil budidaya setiap peserta dapat berbeda.</p>')
         ->toContain('&copy; '.now()->year.' PT Bluecore Akuakultur Indonesia. Hak cipta dilindungi. Pembayaran diproses oleh Duitku.');
 });
 
-it('falls back to the site name in the copyright without a company name', function () {
-    Settings::set(['company_name' => null, 'footer_disclaimer' => null]);
+it('falls back to the site name in the copyright without a company name and shows no disclaimer by default', function () {
+    Settings::set(['company_name' => null]);
 
     $footer = strstr($this->get('/_layout-probe')->getContent(), '<footer');
 

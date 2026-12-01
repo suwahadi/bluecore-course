@@ -33,31 +33,34 @@ it('runs from the default database seeder', function () {
     expect(Page::systemPage('privacy'))->not->toBeNull();
 });
 
-it('adds a published FAQ and a published about page', function () {
+it('adds a published FAQ without a guarantee question and an about page kept as draft', function () {
     $this->seed(PageSeeder::class);
 
     $faq = Page::systemPage('faq');
     $about = Page::systemPage('about');
 
     expect($faq)->title->toBe('FAQ')->slug->toBe('faq')->is_published->toBeTrue()->show_in_footer->toBeTrue()
-        ->and($faq->faqItems())->toHaveCount(11)
+        ->and($faq->faqItems())->toHaveCount(10)
+        ->and($faq->content)->not->toContain('garansi')->not->toContain('refund')
         ->and($faq->faqItems()[0]['question'])->toBe('Apakah kursus ini cocok untuk pemula?')
         ->and($faq->content)->not->toContain('KONFIRMASI')
-        ->and($about)->title->toBe('Tentang Bluecore')->slug->toBe('about')->is_published->toBeTrue()->show_in_footer->toBeTrue()
+        ->and($about)->title->toBe('Tentang Bluecore')->slug->toBe('about')->is_published->toBeFalse()->show_in_footer->toBeTrue()
         ->and(substr_count($about->content, "\n\n"))->toBe(2)
         ->and($about->content)->toStartWith('Lorem ipsum dolor sit amet');
 });
 
-it('publishes the about page at /about on an existing site and orders the footer pages', function () {
+it('keeps the about page off the site until it is published', function () {
     $this->seed(PageSeeder::class);
-    Page::systemPage('about')->update(['slug' => 'tentang-bluecore', 'is_published' => false, 'content' => 'Lama.']);
 
-    $this->seed(Database\Seeders\AboutPageSeeder::class);
-    $this->seed(Database\Seeders\AboutPageSeeder::class);
+    $this->get('/about')->assertNotFound();
+    $this->get('/faq')->assertOk()->assertDontSee('href="'.url('/about').'"', false);
+});
 
-    expect(Page::systemPage('about'))->slug->toBe('about')->is_published->toBeTrue()->show_in_footer->toBeTrue()
-        ->content->toBe(Database\Seeders\InfoPages::ABOUT)
-        ->and(Page::query()->whereNotNull('system_key')->orderBy('sort_order')->pluck('system_key')->all())->toBe(['about', 'faq', 'privacy', 'terms'])
-        ->and(Page::query()->count())->toBe(4);
-    $this->get('/about')->assertOk()->assertSee('<h1>Tentang Bluecore</h1>', false)->assertSeeText('Lorem ipsum dolor sit amet');
+it('states that every purchase is final without a refund exception', function () {
+    $this->seed(PageSeeder::class);
+
+    expect(Page::systemPage('terms')->content)
+        ->toContain("## Pengembalian dana\n\nSemua pembelian bersifat final dan dana tidak dapat dikembalikan.\n")
+        ->not->toContain('Pengecualian')
+        ->not->toContain('7 hari sejak kamu melaporkannya');
 });

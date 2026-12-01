@@ -12,10 +12,15 @@
                 <span class="player__play"><x-icon name="play" :size="26" :solid="true" /></span>
             </div>
         @endif
+        <div class="free-video__copy">
+            <h1>{{ $page->title }}</h1>
+            @if ($html)
+                <article class="panel panel--prose prose">{!! $html !!}</article>
+            @endif
+        </div>
         @if ($upsellCourse)
-            <div class="panel upsell upsell--player">
+            <div class="panel upsell upsell--closing">
                 <div class="upsell__copy">
-                    <p class="upsell__eyebrow">Lanjutan dari video gratis</p>
                     @if ($upsellHtml)
                         <div class="prose">{!! $upsellHtml !!}</div>
                     @else
@@ -26,6 +31,11 @@
                     @endif
                 </div>
                 <div class="upsell__cta">
+                    @if ($upsellCourse->thumbnail_path)
+                        <img class="thumb thumb--rounded" src="{{ Storage::disk('public')->url($upsellCourse->thumbnail_path) }}" alt="Thumbnail {{ $upsellCourse->title }}" width="1200" height="675" loading="lazy">
+                    @else
+                        <x-thumbnail-placeholder :title="$upsellCourse->title" class="thumb--rounded" />
+                    @endif
                     @if ($ownsUpsell)
                         <a class="btn btn--primary btn--block" href="{{ route('learn.index', $upsellCourse) }}">Lanjutkan belajar</a>
                     @else
@@ -38,11 +48,5 @@
                 </div>
             </div>
         @endif
-        <div class="free-video__copy">
-            <h1>{{ $page->title }}</h1>
-            @if ($html)
-                <article class="panel panel--prose prose">{!! $html !!}</article>
-            @endif
-        </div>
     </div>
 </section>
