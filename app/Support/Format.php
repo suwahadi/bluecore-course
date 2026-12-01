@@ -19,7 +19,7 @@ class Format
 
     public static function duration(int $seconds): string
     {
-        $minutes = (int) ceil(max($seconds, 0) / 60);
+        $minutes = $seconds > 0 ? max(1, (int) round($seconds / 60)) : 0;
         $hours = intdiv($minutes, 60);
         $rest = $minutes % 60;
 

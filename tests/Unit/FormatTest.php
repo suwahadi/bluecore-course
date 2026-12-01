@@ -23,6 +23,15 @@ it('formats durations in hours and minutes', function () {
         ->and(Format::duration(0))->toBe('0 menit');
 });
 
+it('rounds durations to the nearest minute but never below one minute', function () {
+    expect(Format::duration(915))->toBe('15 menit')
+        ->and(Format::duration(929))->toBe('15 menit')
+        ->and(Format::duration(930))->toBe('16 menit')
+        ->and(Format::duration(10))->toBe('1 menit')
+        ->and(Format::duration(3570))->toBe('1 jam')
+        ->and(Format::duration(3629))->toBe('1 jam');
+});
+
 it('formats file sizes in KB and MB', function () {
     expect(Format::fileSize(839680))->toBe('820 KB')
         ->and(Format::fileSize(1468006))->toBe('1,4 MB')
