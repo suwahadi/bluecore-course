@@ -29,7 +29,7 @@ class CourseController extends Controller
         abort_unless(Gate::allows('view', $course), 404);
 
         $course->load(['category', 'segments', 'materials'])
-            ->loadCount(['segments', 'materials', 'enrollments'])
+            ->loadCount(['segments', 'materials'])
             ->loadSum('segments', 'duration_seconds');
 
         $user = $request->user();

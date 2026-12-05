@@ -49,17 +49,18 @@ it('shows the course facts, videos and materials without a player', function () 
         ->assertSeeText('25 menit')
         ->assertSee('<span>Panduan galon</span></li>', false)
         ->assertSeeText('Akses selamanya')
-        ->assertSeeText('Sudah diikuti 2 orang')
+        ->assertDontSeeText('Sudah diikuti')
         ->assertSeeText('Bisa diunduh setelah punya akses.');
 
     expect($response->getContent())->not->toContain('<iframe')->not->toContain('<b>satu</b>')
         ->toContain('<meta name="description" content="Mulai dari satu galon.">');
 });
 
-it('hides the participant count when nobody has joined', function () {
-    detailCourse();
+it('never shows a participant count, even after people joined', function () {
+    $course = detailCourse();
+    Enrollment::factory()->count(3)->for($course)->create();
 
-    $this->get('/courses/lele-galon')->assertDontSeeText('Sudah diikuti');
+    $this->get('/courses/lele-galon')->assertOk()->assertDontSeeText('Sudah diikuti')->assertDontSee('3 orang', false);
 });
 
 it('asks guests to sign up with a checkout next path', function () {

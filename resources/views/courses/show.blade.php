@@ -26,7 +26,7 @@
                 @if (filled($course->short_description))
                     <p class="course-lead">{{ $course->short_description }}</p>
                 @endif
-                <x-course-meta :course="$course" :participants="true" variant="strip" class="course-facts" />
+                <x-course-meta :course="$course" variant="strip" class="course-facts" />
             </div>
 
             <aside class="course-layout__aside">

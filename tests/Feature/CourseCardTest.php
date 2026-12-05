@@ -47,15 +47,12 @@ it('renders the price block with a savings badge', function () {
         ->and((string) $this->blade('<x-price :course="$course" :badge="false" />', ['course' => $course]))->not->toContain('Hemat');
 });
 
-it('lists course facts and hides participants when there are none', function () {
+it('lists course facts without a participant count', function () {
     $course = cardCourse();
-    $course->setAttribute('materials_count', 2)->setAttribute('enrollments_count', 0);
+    $course->setAttribute('materials_count', 2)->setAttribute('enrollments_count', 120);
 
-    $html = (string) $this->blade('<x-course-meta :course="$course" :participants="true" />', ['course' => $course]);
+    $html = (string) $this->blade('<x-course-meta :course="$course" />', ['course' => $course]);
     expect($html)->toContain('2 video')->toContain('2 materi PDF')->toContain('Akses selamanya')->not->toContain('Sudah diikuti');
-
-    $course->setAttribute('enrollments_count', 120);
-    expect((string) $this->blade('<x-course-meta :course="$course" :participants="true" />', ['course' => $course]))->toContain('Sudah diikuti 120 orang');
 });
 
 it('puts the category on top, the brief labels under the title and invites a look inside', function () {

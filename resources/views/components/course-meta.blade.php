@@ -1,4 +1,4 @@
-@props(['course', 'participants' => false, 'variant' => null])
+@props(['course', 'variant' => null])
 @php
     $items = [['video', $course->segments_count.' video']];
 
@@ -15,10 +15,6 @@
     }
 
     $items[] = ['infinity', 'Akses selamanya'];
-
-    if ($participants && (int) ($course->enrollments_count ?? 0) > 0) {
-        $items[] = ['users', 'Sudah diikuti '.$course->enrollments_count.' orang'];
-    }
 @endphp
 <ul {{ $attributes->merge(['class' => $variant ? 'meta-list meta-list--'.$variant : 'meta-list']) }}>
     @foreach ($items as [$icon, $text])
