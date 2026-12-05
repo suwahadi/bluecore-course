@@ -13,7 +13,6 @@ function registrationInput(array $overrides = []): array
         'phone' => '+62 812-3456-789',
         'email' => 'budi@contoh.id',
         'password' => 'rahasia123',
-        'password_confirmation' => 'rahasia123',
     ], $overrides);
 }
 
@@ -57,24 +56,20 @@ it('ignores an outside next and lands on the home page', function () {
 });
 
 it('shows the Indonesian validation messages', function () {
-    $this->post('/register', ['phone' => '0712', 'email' => 'salah', 'password' => 'pendek', 'password_confirmation' => 'beda'])
+    $this->post('/register', ['phone' => '0712', 'email' => 'salah', 'password' => 'pendek'])
         ->assertSessionHasErrors([
             'name' => 'Nama wajib diisi.',
             'phone' => 'Nomor telepon belum benar. Gunakan format 08xx atau 628xx.',
             'email' => 'Format email belum benar, contoh nama@domain.com.',
             'password' => 'Kata sandi minimal 8 karakter.',
-            'password_confirmation' => 'Ulangi kata sandi belum sama dengan kata sandi di atas.',
         ]);
 });
 
-it('rejects a taken email and an empty phone', function () {
+it('rejects a taken email', function () {
     User::factory()->create(['email' => 'budi@contoh.id']);
 
-    $this->post('/register', registrationInput(['phone' => ' ']))
-        ->assertSessionHasErrors([
-            'email' => 'Email sudah terdaftar. Masuk dengan email itu.',
-            'phone' => 'Nomor telepon wajib diisi.',
-        ]);
+    $this->post('/register', registrationInput())
+        ->assertSessionHasErrors(['email' => 'Email sudah terdaftar. Masuk dengan email itu.']);
 });
 
 it('treats the email case-insensitively', function () {
@@ -113,8 +108,8 @@ it('survives array values where strings are expected', function () {
     $this->get('/register?next[]=x')->assertOk();
     $this->get('/login?next[]=x')->assertOk();
 
-    $this->post('/register', ['name' => 'Budi', 'phone' => ['x'], 'email' => ['x'], 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'next' => ['x']])
-        ->assertSessionHasErrors(['phone', 'email']);
+    $this->post('/register', ['name' => 'Budi', 'phone' => ['x'], 'email' => ['x'], 'password' => 'rahasia123', 'next' => ['x']])
+        ->assertSessionHasErrors(['email']);
 
     User::factory()->create(['email' => 'ada@contoh.id']);
     $this->post('/login', ['email' => 'ada@contoh.id', 'password' => 'password', 'next' => ['x']])->assertRedirect('/');
@@ -124,4 +119,29 @@ it('accepts 628 numbers on sign up', function () {
     $this->post('/register', registrationInput(['phone' => '628123456789']))->assertSessionHasNoErrors();
 
     expect(User::firstWhere('email', 'budi@contoh.id')->phone)->toBe('628123456789');
+});
+
+it('registers without a password confirmation', function () {
+    $this->post('/register', registrationInput())->assertSessionHasNoErrors()->assertRedirect('/');
+
+    expect(User::firstWhere('email', 'budi@contoh.id'))->not->toBeNull();
+});
+
+it('registers without a phone number and stores null', function (?string $phone) {
+    $this->post('/register', registrationInput(['phone' => $phone]))->assertSessionHasNoErrors()->assertRedirect('/');
+
+    expect(User::firstWhere('email', 'budi@contoh.id')->phone)->toBeNull();
+})->with(['empty' => [''], 'spaces' => ['   '], 'missing' => [null]]);
+
+it('still rejects a malformed phone number', function () {
+    $this->post('/register', registrationInput(['phone' => '12345']))
+        ->assertSessionHasErrors(['phone' => 'Nomor telepon belum benar. Gunakan format 08xx atau 628xx.']);
+});
+
+it('shows the register fields in the new order', function () {
+    $this->get('/register')
+        ->assertOk()
+        ->assertSeeInOrder(['Nama', 'Nomor telepon (opsional)', 'Email', 'Kata sandi'])
+        ->assertDontSee('Ulangi kata sandi')
+        ->assertDontSee('name="password_confirmation"', false);
 });

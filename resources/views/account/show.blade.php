@@ -12,7 +12,7 @@
                     <h2 class="panel-title">Profil</h2>
                     <x-field name="name" label="Nama" :value="$user->name" bag="updateProfileInformation" required autocomplete="name" />
                     <x-field name="email" label="Email" type="email" :value="$user->email" bag="updateProfileInformation" required autocomplete="email" />
-                    <x-field name="phone" label="Nomor telepon" type="tel" :value="$user->phone" bag="updateProfileInformation" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" />
+                    <x-field name="phone" label="Nomor telepon (opsional)" type="tel" :value="$user->phone" bag="updateProfileInformation" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" />
                     <div class="btn-row">
                         <button type="submit" class="btn btn--brand">Simpan profil</button>
                     </div>

@@ -14,13 +14,13 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
 {
     public function update(User $user, array $input): void
     {
-        $input['phone'] = PhoneNumber::clean($input['phone'] ?? null);
+        $input['phone'] = PhoneNumber::clean($input['phone'] ?? null) ?: null;
         $input['email'] = is_string($input['email'] ?? null) ? Str::lower(trim($input['email'])) : '';
 
         Validator::make($input, [
             'name' => PersonName::rules(),
             'email' => ['required', 'string', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)],
-            'phone' => PhoneNumber::rules(),
+            'phone' => PhoneNumber::rules(false),
         ], [
             ...PersonName::messages(),
             'email.required' => 'Email wajib diisi.',

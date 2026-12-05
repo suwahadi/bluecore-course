@@ -23,7 +23,7 @@ class DuitkuClient
             'merchantOrderId' => $order->order_number,
             'productDetails' => $title,
             'email' => $order->user->email,
-            'phoneNumber' => $order->user->phone,
+            ...(filled($order->user->phone) ? ['phoneNumber' => $order->user->phone] : []),
             'customerVaName' => Str::limit($order->user->name, 50, ''),
             'callbackUrl' => url('/payments/duitku/callback'),
             'returnUrl' => url('/payments/duitku/return'),

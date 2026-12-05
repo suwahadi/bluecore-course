@@ -67,8 +67,6 @@ it('validates the profile like registration', function () {
             'phone' => 'Nomor telepon belum benar. Gunakan format 08xx atau 628xx.',
             'email' => 'Email sudah dipakai akun lain.',
         ]);
-    $this->actingAs($user)->put('/user/profile-information', profileInput(['phone' => '']))
-        ->assertSessionHasErrorsIn('updateProfileInformation', ['phone' => 'Nomor telepon wajib diisi.']);
 });
 
 it('changes the password after checking the current one', function () {
@@ -120,4 +118,18 @@ it('orders the account headings without skipping a level', function () {
     $html = $this->actingAs(User::factory()->create())->get('/account')->getContent();
 
     expect($html)->toContain('<h2 class="panel-title">Profil</h2>')->toContain('<h2 class="panel-title">Ganti kata sandi</h2>')->not->toContain('<h3>Profil</h3>');
+});
+
+it('saves the profile with an empty phone', function () {
+    $user = User::factory()->create(['email' => 'budi@contoh.id', 'phone' => '08123456789']);
+
+    $this->actingAs($user)->put('/user/profile-information', profileInput(['phone' => '']))
+        ->assertSessionHasNoErrors();
+
+    expect($user->fresh()->phone)->toBeNull();
+});
+
+it('marks the phone as optional on the account page', function () {
+    $this->actingAs(User::factory()->create())->get('/account')
+        ->assertSeeText('Nomor telepon (opsional)');
 });

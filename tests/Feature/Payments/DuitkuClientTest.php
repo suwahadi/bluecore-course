@@ -145,3 +145,21 @@ it('tells a transaction Duitku has not recorded yet apart from other refusals', 
     expect($refusal)->toBeInstanceOf(DuitkuException::class)
         ->not->toBeInstanceOf(App\Services\Payments\DuitkuTransactionNotFound::class);
 });
+
+it('omits phoneNumber when the buyer has no phone', function () {
+    Http::fake(['api-sandbox.duitku.com/*' => Http::response(['reference' => 'DS1', 'paymentUrl' => 'https://app-sandbox.duitku.com/pay/DS1', 'statusCode' => '00'])]);
+    $order = invoiceOrder();
+    $order->user->forceFill(['phone' => null])->save();
+
+    app(DuitkuClient::class)->createInvoice($order->fresh());
+
+    Http::assertSent(fn (Request $request) => ! array_key_exists('phoneNumber', $request->data()));
+});
+
+it('sends phoneNumber when the buyer has a phone', function () {
+    Http::fake(['api-sandbox.duitku.com/*' => Http::response(['reference' => 'DS1', 'paymentUrl' => 'https://app-sandbox.duitku.com/pay/DS1', 'statusCode' => '00'])]);
+
+    app(DuitkuClient::class)->createInvoice(invoiceOrder());
+
+    Http::assertSent(fn (Request $request) => $request['phoneNumber'] === '08123456789');
+});

@@ -4,11 +4,11 @@ namespace App\Actions\Fortify;
 
 trait PasswordValidationRules
 {
-    protected function passwordRules(): array
+    protected function passwordRules(bool $confirmed = true): array
     {
         return [
             'password' => ['required', 'string', 'min:8'],
-            'password_confirmation' => ['required', 'same:password'],
+            ...($confirmed ? ['password_confirmation' => ['required', 'same:password']] : []),
         ];
     }
 
