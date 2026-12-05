@@ -55,7 +55,8 @@ it('shows every panel with the PRD labels and help texts', function () {
         ->assertDontSee('name="lead_magnet_youtube_url"', false)
         ->assertSee('placeholder="G-XXXXXXXXXX"', false)
         ->assertSee('value="Bluecore Course"', false)
-        ->assertSeeText('Simpan pengaturan');
+        ->assertSeeText('Simpan pengaturan')
+        ->assertDontSeeText('Perubahan langsung berlaku di seluruh halaman tanpa deploy ulang.');
 });
 
 it('refuses non-admins', function () {

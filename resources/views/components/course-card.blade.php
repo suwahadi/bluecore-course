@@ -1,6 +1,7 @@
 @props(['course', 'owned' => false, 'progress' => null])
 @php
     $percent = $owned ? 0 : $course->discountPercent();
+    $cardText = filled($course->card_text) ? $course->card_text : $course->short_description;
 @endphp
 <a {{ $attributes->merge(['class' => 'course-card']) }} href="{{ route('courses.show', $course) }}">
     <span class="course-card__media">
@@ -29,8 +30,8 @@
                 @endif
             </span>
         @endif
-        @if (filled($course->short_description))
-            <span class="course-card__desc">{{ $course->short_description }}</span>
+        @if (filled($cardText))
+            <span class="course-card__desc">{{ $cardText }}</span>
         @endif
         <x-course-meta :course="$course" class="course-card__meta" />
         @if ($owned && $progress)

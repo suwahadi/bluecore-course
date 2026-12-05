@@ -78,6 +78,25 @@ it('puts the category on top, the brief labels under the title and invites a loo
         ->toContain('<span class="btn btn--primary btn--block course-card__buy">BELI KURSUS</span>')->not->toContain('Lihat isi kursus');
 });
 
+it('prefers the card text over the short description', function () {
+    $course = cardCourse();
+    $course->short_description = 'Dari galon bekas sampai panen pertama, cukup di teras rumah.';
+    $course->card_text = 'Mulai ternak lele di rumah dari galon bekas sampai panen pertama, cukup di teras rumah!';
+
+    $html = (string) $this->blade('<x-course-card :course="$course" />', ['course' => $course]);
+
+    expect($html)->toContain('<span class="course-card__desc">Mulai ternak lele di rumah dari galon bekas sampai panen pertama, cukup di teras rumah!</span>')
+        ->not->toContain('Dari galon bekas sampai panen pertama, cukup di teras rumah.');
+});
+
+it('falls back to the short description without a card text', function () {
+    $course = Course::factory()->published()->create(['short_description' => 'Mulai dari satu galon.', 'card_text' => null]);
+    $card = app(CourseQuery::class)->cards()->firstOrFail();
+
+    expect((string) $this->blade('<x-course-card :course="$course" />', ['course' => $card]))
+        ->toContain('<span class="course-card__desc">Mulai dari satu galon.</span>');
+});
+
 it('leaves out the label row when a course has no brief labels', function () {
     $course = cardCourse();
 

@@ -17,13 +17,22 @@ beforeEach(function () {
     Notification::fake();
     config(['duitku.merchant_code' => 'DS12345', 'duitku.api_key' => 'kunci', 'duitku.retry_sleep_ms' => 0]);
     $this->user = User::factory()->create();
-    $this->course = Course::factory()->published()->create(['title' => 'Lele Galon', 'slug' => 'lele-galon', 'price' => 150000, 'short_description' => 'Mulai dari satu galon.']);
+    $this->course = Course::factory()->published()->create(['title' => 'Lele Galon', 'slug' => 'lele-galon', 'price' => 150000, 'short_description' => 'Mulai dari satu galon.', 'buy_box_note' => 'Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!']);
 });
 
 function fakeInvoice(): void
 {
     Http::fake(['*/api/merchant/createInvoice' => Http::response(['reference' => 'DS12345REF', 'paymentUrl' => 'https://app-sandbox.duitku.com/pay/DS12345REF', 'statusCode' => '00'])]);
 }
+
+it('leaves out the lead under the title when the course has no buy box note', function () {
+    $this->course->update(['buy_box_note' => null]);
+
+    $this->actingAs($this->user)->get('/courses/lele-galon/checkout')
+        ->assertOk()
+        ->assertSee('<h1>Satu Langkah Lagi untuk Mulai Menyiapkan Galonmu</h1>', false)
+        ->assertDontSee('checkout-lead', false);
+});
 
 it('asks guests to sign up before checkout', function () {
     $this->get('/courses/lele-galon/checkout')->assertStatus(401)->assertSee('next='.urlencode('/courses/lele-galon/checkout'), false);
@@ -35,7 +44,7 @@ it('shows the order summary with the admin fee and total', function () {
     $this->actingAs($this->user)->get('/courses/lele-galon/checkout')
         ->assertOk()
         ->assertSee('<h1>Satu Langkah Lagi untuk Mulai Menyiapkan Galonmu</h1>', false)
-        ->assertSee('<p class="checkout-lead">Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!</p>', false)
+        ->assertSee('<p class="checkout-lead">Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!</p>', false)
         ->assertSeeText('Lele Galon')
         ->assertSeeText('Mulai dari satu galon.')
         ->assertSeeInOrder(['Harga kursus', 'Rp 150.000', 'Biaya admin', 'Rp 2.500', 'Total', 'Rp 152.500'])

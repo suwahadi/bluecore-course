@@ -48,9 +48,10 @@ it('never refills password fields and offers a visibility toggle', function () {
         ->toContain('Minimal 8 karakter.');
 });
 
-it('shows the slug helper text', function () {
+it('renders the slug field without a helper text', function () {
     expect((string) $this->blade('<x-slug-field source="title" :auto="true" />'))
-        ->toContain('Terisi otomatis dari judul, bisa diubah.')
+        ->not->toContain('Terisi otomatis dari judul, bisa diubah.')
+        ->not->toContain('field__help')
         ->toContain('name="slug"');
 });
 

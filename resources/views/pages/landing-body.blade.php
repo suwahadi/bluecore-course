@@ -47,7 +47,9 @@
                                 <a class="btn btn--primary btn--block" href="{{ auth()->check() ? url($upsellCheckout) : url('/register?next='.urlencode($upsellCheckout)) }}">BELI KURSUS SEKARANG</a>
                                 <a class="upsell__link" href="{{ route('courses.show', $upsellCourse) }}#daftar-video">Lihat isi {{ $upsellCourse->segments_count }} bab</a>
                                 <p class="upsell__price">{{ \App\Support\Format::rupiah($upsellCourse->price) }} • Bayar sekali, akses selamanya</p>
-                                <p class="buybox__urgency">Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!</p>
+                                @if (filled($upsellCourse->buy_box_note))
+                                    <p class="buybox__urgency">{{ $upsellCourse->buy_box_note }}</p>
+                                @endif
                             @endif
                         </div>
                     @endif

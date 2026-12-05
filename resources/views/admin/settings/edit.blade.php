@@ -111,7 +111,6 @@
 
         <div class="btn-row">
             <button type="submit" class="btn btn--brand">Simpan pengaturan</button>
-            <span class="muted small">Perubahan langsung berlaku di seluruh halaman tanpa deploy ulang.</span>
         </div>
     </x-form>
 </x-admin.layout>

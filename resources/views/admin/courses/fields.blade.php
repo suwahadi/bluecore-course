@@ -8,6 +8,8 @@
 <x-field name="price" label="Harga (rupiah)" type="number" :value="$course->price" required min="1" step="1" inputmode="numeric" />
 <x-field name="compare_at_price" label="Harga coret (opsional)" type="number" :value="$course->compare_at_price" min="1" step="1" inputmode="numeric" />
 <x-field name="short_description" label="Deskripsi singkat" type="textarea" :value="$course->short_description" :full="true" rows="3" maxlength="300" />
+<x-field name="card_text" label="Teks di kartu kursus (opsional)" type="textarea" :value="$course->card_text" :full="true" rows="2" maxlength="300" />
+<x-field name="buy_box_note" label="Kalimat ajakan di kotak beli (opsional)" :value="$course->buy_box_note" :full="true" maxlength="200" />
 <x-field name="description" label="Deskripsi lengkap" type="textarea" :value="$course->description" help='Markdown: "### Judul" untuk subjudul, "- " untuk daftar, "**tebal**".' :full="true" rows="12" maxlength="20000" />
 <div class="thumb-field field--full">
     @if ($course->thumbnail_path)

@@ -13,7 +13,7 @@ class CourseRequest extends DialogRequest
         parent::prepareForValidation();
 
         $this->merge([
-            ...collect($this->only(['title', 'level', 'badge', 'fish_type', 'short_description', 'description']))
+            ...collect($this->only(['title', 'level', 'badge', 'fish_type', 'short_description', 'card_text', 'buy_box_note', 'description']))
                 ->map(fn ($value) => is_string($value) ? trim($value) : $value)
                 ->all(),
             'slug' => Slug::normalize($this->input('slug')),
@@ -34,6 +34,8 @@ class CourseRequest extends DialogRequest
             'price' => ['required', 'integer', 'min:1'],
             'compare_at_price' => ['nullable', 'integer', 'gt:price'],
             'short_description' => ['nullable', 'string', 'max:300'],
+            'card_text' => ['nullable', 'string', 'max:300'],
+            'buy_box_note' => ['nullable', 'string', 'max:200'],
             'description' => ['nullable', 'string', 'max:20000'],
             'thumbnail' => UploadRules::image(),
             ...SeoRules::rules(),
@@ -71,6 +73,10 @@ class CourseRequest extends DialogRequest
             'fish_type.max' => 'Jenis ikan maksimal 40 karakter.',
             'short_description.string' => 'Deskripsi singkat maksimal 300 karakter.',
             'short_description.max' => 'Deskripsi singkat maksimal 300 karakter.',
+            'card_text.string' => 'Teks di kartu kursus maksimal 300 karakter.',
+            'card_text.max' => 'Teks di kartu kursus maksimal 300 karakter.',
+            'buy_box_note.string' => 'Kalimat ajakan di kotak beli maksimal 200 karakter.',
+            'buy_box_note.max' => 'Kalimat ajakan di kotak beli maksimal 200 karakter.',
             'description.string' => 'Deskripsi lengkap maksimal 20.000 karakter.',
             'description.max' => 'Deskripsi lengkap maksimal 20.000 karakter.',
             ...Slug::messages(),

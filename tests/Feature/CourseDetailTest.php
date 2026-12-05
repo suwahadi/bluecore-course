@@ -144,7 +144,7 @@ it('names the level in the eyebrow and falls back to the category', function () 
 });
 
 it('spells out the total with the admin fee, the unlock rule and the nudge', function () {
-    detailCourse();
+    detailCourse(['buy_box_note' => 'Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!']);
     App\Support\Settings::set(['admin_fee' => 2500]);
 
     $this->actingAs(User::factory()->create())->get('/courses/lele-galon')
@@ -154,12 +154,12 @@ it('spells out the total with the admin fee, the unlock rule and the nudge', fun
             'Total pembayaran Rp 127.500, sudah termasuk biaya admin Rp 2.500.',
             'BELI KURSUS SEKARANG',
             'Kursus terbuka otomatis setelah pembayaran terverifikasi.',
-            'Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!',
-        ]);
+            '<p class="buybox__urgency">Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!</p>',
+        ], false);
 });
 
 it('leaves out the total line without an admin fee and the sales notes for owners', function () {
-    $course = detailCourse();
+    $course = detailCourse(['buy_box_note' => 'Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!']);
     App\Support\Settings::set(['admin_fee' => 0]);
 
     $this->get('/courses/lele-galon')->assertDontSeeText('Total pembayaran');
@@ -168,6 +168,18 @@ it('leaves out the total line without an admin fee and the sales notes for owner
     $this->actingAs($owner)->get('/courses/lele-galon')
         ->assertDontSeeText('Kursus terbuka otomatis')
         ->assertDontSeeText('Belajar sebelum beli bibit');
+});
+
+it('leaves out the buy box note when the course has none and escapes it when set', function () {
+    $course = detailCourse(['buy_box_note' => null]);
+
+    $this->get('/courses/lele-galon')->assertOk()->assertDontSee('buybox__urgency', false);
+
+    $course->update(['buy_box_note' => '<script>alert(1)</script> Mulai hari ini!']);
+
+    $this->get('/courses/lele-galon')
+        ->assertSee('<p class="buybox__urgency">&lt;script&gt;alert(1)&lt;/script&gt; Mulai hari ini!</p>', false)
+        ->assertDontSee('<script>alert(1)</script>', false);
 });
 
 it('hides the total line while an order is already open', function () {

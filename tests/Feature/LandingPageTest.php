@@ -21,7 +21,7 @@ function landingPage(array $attributes = []): Page
 
 it('plays the video for signed-in users, verified or not', function () {
     landingPage();
-    Course::factory()->published()->create(['title' => 'Lele Galon']);
+    Course::factory()->published()->create(['title' => 'Lele Galon', 'buy_box_note' => 'Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!']);
     App\Models\CourseSegment::factory()->count(4)->for(Course::first())->create();
 
     $this->actingAs(User::factory()->unverified()->create())->get('/lele-pemula')
@@ -38,8 +38,18 @@ it('plays the video for signed-in users, verified or not', function () {
         ->assertSee('aria-label="Thumbnail Lele Galon"', false)
         ->assertSee('<a class="btn btn--primary btn--block" href="'.url('/courses/'.Course::first()->slug.'/checkout').'">BELI KURSUS SEKARANG</a>', false)
         ->assertSee('href="'.route('courses.show', Course::first()).'#daftar-video">Lihat isi 4 bab</a>', false)
-        ->assertSeeText('Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!')
+        ->assertSee('<p class="buybox__urgency">Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!</p>', false)
         ->assertDontSee('lead-gate', false);
+});
+
+it('leaves out the buy box note on the landing when the upsell course has none', function () {
+    landingPage();
+    Course::factory()->published()->create(['title' => 'Lele Galon', 'buy_box_note' => null]);
+
+    $this->actingAs(User::factory()->create())->get('/lele-pemula')
+        ->assertOk()
+        ->assertSee('<h2>Lele Galon</h2>', false)
+        ->assertDontSee('buybox__urgency', false);
 });
 
 it('locks the page for guests without sending the video', function () {

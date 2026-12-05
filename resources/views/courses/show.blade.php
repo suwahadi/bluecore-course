@@ -64,7 +64,9 @@
                         </div>
                         @unless ($canLearn)
                             <p class="muted small buybox__hint">Kursus terbuka otomatis setelah pembayaran terverifikasi.</p>
-                            <p class="buybox__urgency">Belajar sebelum beli bibit, agar keuntungan maksimal sejak panen pertama!</p>
+                            @if (filled($course->buy_box_note))
+                                <p class="buybox__urgency">{{ $course->buy_box_note }}</p>
+                            @endif
                         @endunless
                     </div>
                 </div>

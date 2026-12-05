@@ -40,7 +40,8 @@ it('adds a published FAQ without a guarantee question and an about page kept as 
     $about = Page::systemPage('about');
 
     expect($faq)->title->toBe('FAQ')->slug->toBe('faq')->is_published->toBeTrue()->show_in_footer->toBeTrue()
-        ->and($faq->faqItems())->toHaveCount(10)
+        ->and($faq->faqItems())->toHaveCount(14)
+        ->and(collect($faq->faqItems())->pluck('question')->all())->toContain('Apa itu budikdamber?', 'Panen lele berapa bulan?', 'Apa bedanya ternak lele di galon dan kolam lele?')
         ->and($faq->content)->not->toContain('garansi')->not->toContain('refund')
         ->and($faq->faqItems()[0]['question'])->toBe('Apakah kursus ini cocok untuk pemula?')
         ->and($faq->content)->not->toContain('KONFIRMASI')

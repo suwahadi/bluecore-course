@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
-    'category_id', 'level', 'badge', 'rating', 'fish_type', 'title', 'slug', 'short_description', 'description', 'thumbnail_path',
+    'category_id', 'level', 'badge', 'rating', 'fish_type', 'title', 'slug', 'short_description', 'card_text', 'buy_box_note', 'description', 'thumbnail_path',
     'price', 'compare_at_price', 'status', 'published_at', 'seo_title', 'meta_description', 'meta_keywords', 'og_image_path', 'noindex',
 ])]
 class Course extends Model

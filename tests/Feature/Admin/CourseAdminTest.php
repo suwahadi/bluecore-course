@@ -108,8 +108,36 @@ it('shows the PRD messages inside the dialog that failed', function (array $inpu
     'rating below one' => [['rating' => '0.5'], 'rating', 'Rating harus angka 1 sampai 5, contoh 4.8.'],
     'rating not a number' => [['rating' => 'bagus'], 'rating', 'Rating harus angka 1 sampai 5, contoh 4.8.'],
     'long fish type' => [['fish_type' => str_repeat('a', 41)], 'fish_type', 'Jenis ikan maksimal 40 karakter.'],
+    'long card text' => [['card_text' => str_repeat('a', 301)], 'card_text', 'Teks di kartu kursus maksimal 300 karakter.'],
+    'long buy box note' => [['buy_box_note' => str_repeat('a', 201)], 'buy_box_note', 'Kalimat ajakan di kotak beli maksimal 200 karakter.'],
     'fake thumbnail' => [['thumbnail' => UploadedFile::fake()->create('sampul.jpg', 10, 'text/plain')], 'thumbnail', 'Gambar harus JPG, PNG, atau WebP.'],
 ]);
+
+it('saves the card text and the buy box note of a course', function () {
+    $this->actingAs($this->admin)->from('/admin/courses')->post('/admin/courses', validCourse([
+        'card_text' => ' Mulai ternak lele di rumah dari galon bekas sampai panen pertama, cukup di teras rumah! ',
+        'buy_box_note' => ' Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama! ',
+    ]));
+
+    $course = Course::firstWhere('slug', 'budidaya-lele-galon');
+    expect($course)->card_text->toBe('Mulai ternak lele di rumah dari galon bekas sampai panen pertama, cukup di teras rumah!')
+        ->buy_box_note->toBe('Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!');
+
+    $this->actingAs($this->admin)->get(route('admin.courses.edit', $course))
+        ->assertSeeText('Teks di kartu kursus (opsional)')
+        ->assertSeeText('Kalimat ajakan di kotak beli (opsional)')
+        ->assertSeeText('Mulai ternak lele di rumah dari galon bekas sampai panen pertama, cukup di teras rumah!')
+        ->assertSee('value="Belajar sebelum beli bibit lele, agar keuntungan maksimal sejak panen pertama!"', false);
+});
+
+it('stores a blank card text and buy box note as null', function () {
+    $course = Course::factory()->for($this->category)->create(['card_text' => 'Lama', 'buy_box_note' => 'Lama']);
+
+    $this->actingAs($this->admin)->from(route('admin.courses.edit', $course))
+        ->put(route('admin.courses.update', $course), validCourse(['_modal' => null, 'slug' => $course->slug, 'card_text' => '   ', 'buy_box_note' => '']));
+
+    expect($course->fresh())->card_text->toBeNull()->buy_box_note->toBeNull();
+});
 
 it('stores no file when the course fails validation', function () {
     $this->actingAs($this->admin)->from('/admin/courses')->post('/admin/courses', validCourse(['title' => '', 'thumbnail' => thumbnailUpload()]));
