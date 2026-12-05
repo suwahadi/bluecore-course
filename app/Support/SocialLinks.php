@@ -8,6 +8,9 @@ class SocialLinks
         ['icon' => 'instagram', 'setting' => 'instagram_url', 'label' => 'Instagram'],
         ['icon' => 'youtube', 'setting' => 'youtube_url', 'label' => 'YouTube'],
         ['icon' => 'tiktok', 'setting' => 'tiktok_url', 'label' => 'TikTok'],
+        ['icon' => 'shopee', 'setting' => 'shopee_url', 'label' => 'Shopee', 'text' => 'Shopee Bluecore'],
+        ['icon' => 'tokopedia', 'setting' => 'tokopedia_url', 'label' => 'Tokopedia', 'text' => 'Tokopedia Bluecore'],
+        ['icon' => 'tiktok-shop', 'setting' => 'tiktokshop_url', 'label' => 'TikTok Shop', 'text' => 'TikTok Shop Bluecore'],
     ];
 
     public static function rows(): array
@@ -18,7 +21,7 @@ class SocialLinks
             $url = Settings::get($social['setting']);
 
             if ($url) {
-                $rows[] = ['icon' => $social['icon'], 'label' => $social['label'], 'text' => self::handle($url), 'url' => $url];
+                $rows[] = ['icon' => $social['icon'], 'label' => $social['label'], 'text' => $social['text'] ?? self::handle($url), 'url' => $url];
             }
         }
 

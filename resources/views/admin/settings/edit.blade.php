@@ -41,7 +41,7 @@
 
         <section class="panel">
             <h2 class="panel-title">Marketplace</h2>
-            <p class="field__help">Tautan toko untuk ikon Marketplace di footer. Kosongkan jika belum punya toko di marketplace tersebut.</p>
+            <p class="field__help">Tautan toko untuk daftar Sosial Media di footer. Kosongkan jika belum punya toko di marketplace tersebut.</p>
             <div class="form-grid form-grid--2">
                 <x-field name="shopee_url" label="Tautan Shopee" type="url" :value="$settings['shopee_url']" placeholder="https://" inputmode="url" />
                 <x-field name="tokopedia_url" label="Tautan Tokopedia" type="url" :value="$settings['tokopedia_url']" placeholder="https://" inputmode="url" />

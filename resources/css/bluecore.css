@@ -991,10 +991,6 @@ a.contact-list__item:hover .contact-list__icon { background: var(--cyan); color:
 .site-footer__contact a:hover .site-footer__icon { background: var(--cyan); color: var(--laut-deep); }
 .site-footer__contact a:hover span:last-child { text-decoration: underline; }
 .site-footer a:hover { color: var(--on-blue); text-decoration: underline; }
-.site-footer ul.site-footer__markets { display: flex; flex-wrap: wrap; gap: 10px; }
-.market-tile { display: grid; place-items: center; width: 42px; height: 42px; padding: 7px; border-radius: var(--radius-s); background: var(--putih); transition: box-shadow 150ms ease; }
-.market-tile:hover { box-shadow: 0 0 0 3px var(--cyan); }
-.market-tile img { width: auto; height: auto; max-width: 27px; max-height: 27px; }
 .site-footer .muted { color: var(--on-blue-soft); }
 .site-footer__bottom { border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 13px; font-weight: 300; text-align: center; color: var(--on-blue-soft); padding: 14px var(--gutter); max-width: var(--max); margin: 0 auto; }
 

@@ -32,20 +32,6 @@
                 </div>
             @endif
         @endforeach
-        @if ($markets)
-            <div>
-                <h2 class="site-footer__title">Marketplace</h2>
-                <ul class="site-footer__markets">
-                    @foreach ($markets as $market)
-                        <li>
-                            <a class="market-tile" href="{{ $market['url'] }}" rel="noopener" target="_blank" title="{{ $market['name'] }}">
-                                <img src="{{ asset('images/marketplace/'.$market['image'].'.webp') }}" alt="{{ $market['name'] }}" width="{{ $market['width'] }}" height="{{ $market['height'] }}" loading="lazy">
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
     </div>
     @if ($disclaimer)
         <p class="site-footer__disclaimer">{{ $disclaimer }}</p>

@@ -45,7 +45,7 @@ it('shows every panel with the PRD labels and help texts', function () {
         ->assertDontSee('name="checkout_guarantee"', false)
         ->assertSeeInOrder(['Teks kecil di atas judul hero', 'Judul hero', 'Subjudul hero', 'Teks di bawah daftar kursus', 'Judul bagian testimoni', 'Judul ajakan penutup', 'Teks ajakan penutup'])
         ->assertDontSeeText('Format internasional tanpa tanda plus, contoh 628123456789.')
-        ->assertSeeText('Tautan toko untuk ikon Marketplace di footer. Kosongkan jika belum punya toko di marketplace tersebut.')
+        ->assertSeeText('Tautan toko untuk daftar Sosial Media di footer. Kosongkan jika belum punya toko di marketplace tersebut.')
         ->assertSeeText('Biaya admin per pesanan (rupiah)')
         ->assertSeeText('Ditambahkan ke setiap pesanan kursus berbayar.')
         ->assertSeeText('Kursus ini tampil di hero beranda dan menjadi tujuan tombol BELI KURSUS SEKARANG.')

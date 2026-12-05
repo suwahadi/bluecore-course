@@ -12,12 +12,6 @@ use Illuminate\View\View;
 
 class SiteFooter extends Component
 {
-    private const MARKETPLACES = [
-        ['name' => 'Shopee', 'image' => 'shopee', 'setting' => 'shopee_url', 'width' => 85, 'height' => 96],
-        ['name' => 'Tokopedia', 'image' => 'tokopedia', 'setting' => 'tokopedia_url', 'width' => 69, 'height' => 72],
-        ['name' => 'TikTok Shop', 'image' => 'tiktok-shop', 'setting' => 'tiktokshop_url', 'width' => 82, 'height' => 96],
-    ];
-
     public string $siteName;
 
     public ?string $slogan;
@@ -32,8 +26,6 @@ class SiteFooter extends Component
     public array $contacts;
 
     public array $socials;
-
-    public array $markets;
 
     public function __construct()
     {
@@ -50,10 +42,6 @@ class SiteFooter extends Component
             ->all()));
         $this->contacts = $this->contactRows();
         $this->socials = SocialLinks::rows();
-        $this->markets = array_values(array_filter(
-            array_map(fn (array $market) => $market + ['url' => Settings::get($market['setting'])], self::MARKETPLACES),
-            fn (array $market) => filled($market['url']),
-        ));
     }
 
     public function render(): View

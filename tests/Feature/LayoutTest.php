@@ -62,18 +62,40 @@ it('refreshes footer pages after a page changes', function () {
     $this->get('/_layout-probe')->assertSeeText('Profil Bluecore')->assertDontSeeText('Tentang Kami');
 });
 
-it('hides the marketplace column when no store links are set', function () {
-    $this->get('/_layout-probe')->assertOk()->assertDontSeeText('Marketplace');
+it('lists Shopee under social media with its icon', function () {
+    Settings::set(['shopee_url' => 'https://s.shopee.co.id/8KY53OpaiL']);
+
+    $html = $this->get('/_layout-probe')
+        ->assertOk()
+        ->assertSeeInOrder(['Sosial Media', 'Shopee Bluecore'])
+        ->assertDontSeeText('Marketplace')
+        ->assertDontSee('images/marketplace', false)
+        ->getContent();
+
+    expect($html)->toMatch('#<a href="https://s\.shopee\.co\.id/8KY53OpaiL"\s+rel="noopener"\s+target="_blank"\s*>#')
+        ->toContain('<span class="sr-only">Shopee: </span>');
 });
 
-it('shows only the marketplace stores that have links', function () {
-    Settings::set(['shopee_url' => 'https://shopee.co.id/bluecore']);
+it('leaves Shopee out when its link is empty', function () {
+    Settings::set(['instagram_url' => 'https://instagram.com/bluecore']);
 
     $this->get('/_layout-probe')
         ->assertOk()
-        ->assertSeeText('Marketplace')
-        ->assertSee('https://shopee.co.id/bluecore', false)
-        ->assertDontSee('tokopedia.webp', false);
+        ->assertSeeText('Sosial Media')
+        ->assertDontSeeText('Shopee Bluecore')
+        ->assertDontSeeText('Marketplace');
+});
+
+it('lists every store after the social networks, in a fixed order', function () {
+    Settings::set([
+        'tiktokshop_url' => 'https://shop.tiktok.com/bluecore',
+        'tokopedia_url' => 'https://tokopedia.com/bluecore',
+        'shopee_url' => 'https://s.shopee.co.id/8KY53OpaiL',
+        'instagram_url' => 'https://instagram.com/bluecore',
+    ]);
+
+    $this->get('/_layout-probe')
+        ->assertSeeInOrder(['@bluecore', 'Shopee Bluecore', 'Tokopedia Bluecore', 'TikTok Shop Bluecore']);
 });
 
 it('links contact details from settings', function () {
