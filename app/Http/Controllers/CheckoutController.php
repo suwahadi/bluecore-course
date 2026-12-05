@@ -50,7 +50,7 @@ class CheckoutController extends Controller
         Tracking::push('begin_checkout', [
             'currency' => 'IDR',
             'value' => $course->price + $adminFee,
-            'items' => [['item_id' => (string) $course->id, 'item_name' => $course->title]],
+            'items' => [Tracking::item($course)],
         ]);
 
         return view('checkout.show', [

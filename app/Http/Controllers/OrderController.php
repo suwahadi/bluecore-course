@@ -69,7 +69,7 @@ class OrderController extends Controller
                 'transaction_id' => $order->order_number,
                 'currency' => 'IDR',
                 'value' => $order->amount,
-                'items' => [['item_id' => (string) $order->course_id, 'item_name' => $order->course->title]],
+                'items' => [[...Tracking::item($order->course), 'price' => $order->subtotal]],
             ]);
         }
 

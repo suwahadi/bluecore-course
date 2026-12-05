@@ -82,6 +82,7 @@ class SettingsRequest extends FormRequest
             'featured_course_id.exists' => 'Pilih kursus yang sudah terbit.',
             'free_video_page_id.integer' => 'Pilih halaman landing yang punya video.',
             'free_video_page_id.exists' => 'Pilih halaman landing yang punya video.',
+            'gtm_container_id.regex' => 'ID Google Tag Manager harus diawali GTM-.',
             'ga4_measurement_id.regex' => 'ID Google Analytics harus diawali G-.',
             'meta_pixel_id.regex' => 'ID Meta Pixel hanya berisi angka.',
             ...$links,

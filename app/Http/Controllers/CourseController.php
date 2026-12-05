@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CourseStatus;
 use App\Enums\OrderStatus;
 use App\Models\Course;
 use App\Models\Order;
 use App\Services\Progress\ProgressService;
 use App\Support\Settings;
+use App\Support\Tracking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -32,6 +34,10 @@ class CourseController extends Controller
 
         $user = $request->user();
         $canLearn = $user?->can('learn', $course) ?? false;
+
+        if ($course->status === CourseStatus::Published) {
+            Tracking::now('view_item', ['currency' => 'IDR', 'value' => $course->price, 'items' => [Tracking::item($course)]]);
+        }
 
         return view('courses.show', [
             'course' => $course,

@@ -101,7 +101,9 @@
 
         <section class="panel">
             <h2 class="panel-title">Pelacakan</h2>
+            <p class="field__help">Jika GA4 atau Meta Pixel sudah dipasang lewat Google Tag Manager, kosongkan ID-nya di sini agar data tidak tercatat dua kali.</p>
             <div class="form-grid form-grid--2">
+                <x-field name="gtm_container_id" label="ID Google Tag Manager" :value="$settings['gtm_container_id']" placeholder="GTM-XXXXXXX" autocapitalize="characters" spellcheck="false" />
                 <x-field name="ga4_measurement_id" label="ID pengukuran Google Analytics 4" :value="$settings['ga4_measurement_id']" placeholder="G-XXXXXXXXXX" autocapitalize="characters" spellcheck="false" />
                 <x-field name="meta_pixel_id" label="ID Meta Pixel" :value="$settings['meta_pixel_id']" inputmode="numeric" />
             </div>

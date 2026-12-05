@@ -259,3 +259,17 @@ it('reads the SEO settings of a page with a public image URL', function () {
         'image' => Storage::disk('public')->url('seo/katalog.webp'),
     ])->and(App\Support\StaticSeo::for('home')['image'])->toBeNull();
 });
+
+it('saves the Google Tag Manager ID and explains how to avoid double counting', function () {
+    $this->actingAs($this->admin)->get('/admin/settings')
+        ->assertSeeText('ID Google Tag Manager')
+        ->assertSee('placeholder="GTM-XXXXXXX"', false)
+        ->assertSeeText('Jika GA4 atau Meta Pixel sudah dipasang lewat Google Tag Manager, kosongkan ID-nya di sini agar data tidak tercatat dua kali.');
+
+    saveSettings(['gtm_container_id' => 'GTM-ABC1234'])->assertSessionHasNoErrors();
+    expect(Settings::get('gtm_container_id'))->toBe('GTM-ABC1234');
+});
+
+it('rejects a malformed Google Tag Manager ID', function (string $id) {
+    saveSettings(['gtm_container_id' => $id])->assertSessionHasErrors(['gtm_container_id' => 'ID Google Tag Manager harus diawali GTM-.']);
+})->with(['G-ABC123', 'GTM-', 'gtm-abc1234', "GTM-ABC1234'</script>"]);

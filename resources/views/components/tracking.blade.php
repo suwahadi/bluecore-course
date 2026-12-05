@@ -1,13 +1,21 @@
 @php
+    use App\Support\Settings;
     use App\Support\Tracking;
-    $ga4 = \App\Support\Settings::get('ga4_measurement_id');
-    $pixel = \App\Support\Settings::get('meta_pixel_id');
-    $enabled = ($ga4 || $pixel)
-        && ! request()->routeIs('admin.*', 'password.reset')
-        && ! request()->is('admin', 'admin/*')
-        && ! auth()->user()?->isAdmin();
+    $gtm = Settings::get('gtm_container_id');
+    $ga4 = Settings::get('ga4_measurement_id');
+    $pixel = Settings::get('meta_pixel_id');
+    $enabled = Tracking::shouldLoad();
     $events = $enabled ? Tracking::pull() : [];
 @endphp
+@if ($enabled && $gtm)
+<script>
+    window.dataLayer = window.dataLayer || [];
+    @foreach ($events as $event)
+    {!! Tracking::dataLayerCalls($event) !!}
+    @endforeach
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',{{ Js::from($gtm) }});
+</script>
+@endif
 @if ($enabled && $ga4)
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga4 }}"></script>
 <script>

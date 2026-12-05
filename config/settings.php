@@ -193,6 +193,11 @@ return [
         'default' => null,
         'rules' => ['nullable', 'string', 'max:255'],
     ],
+    'gtm_container_id' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'regex:/^GTM-[A-Z0-9]{4,12}$/'],
+    ],
     'ga4_measurement_id' => [
         'type' => 'string',
         'default' => null,
