@@ -154,3 +154,11 @@ it('keeps personal data out of the dataLayer', function () {
     expect(implode("\n", $scripts[1]))->toContain('sign_up')
         ->not->toContain('Sari Lestari')->not->toContain('sari@contoh.id')->not->toContain('08123456789');
 });
+
+it('keeps GTM off pages whose URL carries a reset token', function () {
+    Settings::set(['gtm_container_id' => 'GTM-ABC1234']);
+
+    $reset = $this->get('/reset-password/token-rahasia?email=sari@contoh.id')->assertOk()->getContent();
+
+    expect($reset)->not->toContain('GTM-ABC1234')->not->toContain('gtm.js')->not->toContain('ns.html');
+});

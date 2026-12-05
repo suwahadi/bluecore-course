@@ -311,3 +311,16 @@ it('deletes the share image together with the course', function () {
 
     Storage::disk('public')->assertMissing('seo/ikut.webp');
 });
+
+it('shows the SEO group on the course edit page only, not in the new course dialog', function () {
+    $course = Course::factory()->create();
+
+    $this->actingAs($this->admin)->get('/admin/courses')
+        ->assertOk()
+        ->assertDontSee('name="seo_title"', false)
+        ->assertDontSee('name="og_image"', false);
+
+    $this->actingAs($this->admin)->get(route('admin.courses.edit', $course))
+        ->assertSee('name="seo_title"', false)
+        ->assertSee('name="og_image"', false);
+});

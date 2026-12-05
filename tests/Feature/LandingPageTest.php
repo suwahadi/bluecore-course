@@ -4,6 +4,7 @@ use App\Models\Course;
 use App\Models\Page;
 use App\Models\User;
 use Database\Seeders\PageSeeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 function landingPage(array $attributes = []): Page
@@ -198,4 +199,18 @@ it('keeps the closing line and the buy box inside the content panel instead of a
     expect($html)->toMatch('#<div class="panel panel--prose free-video__panel free-video__panel--buy">\s*<div class="free-video__text">\s*<article class="prose">.*?</article>\s*<div class="free-video__pitch prose">\s*<p>Di kursus lengkap bongkar rahasia pembudidaya sukses!</p>\s*</div>\s*</div>\s*<div class="upsell__cta">#s')
         ->not->toContain('upsell--closing')
         ->and(substr_count($html, 'class="panel'))->toBe(1);
+});
+
+it('reads the terms and privacy pages with one query on the locked landing', function () {
+    config(['services.google.client_id' => 'id-klien', 'services.google.client_secret' => 'rahasia-klien']);
+    $this->seed(PageSeeder::class);
+    landingPage(['requires_signup' => true]);
+
+    DB::enableQueryLog();
+    $html = $this->get('/lele-pemula')->assertOk()->getContent();
+    $legalQueries = collect(DB::getQueryLog())->filter(fn (array $query) => array_intersect(['terms', 'privacy'], $query['bindings']) !== [])->count();
+    DB::disableQueryLog();
+
+    expect($legalQueries)->toBe(1)
+        ->and(substr_count($html, 'href="'.url('privacy-policy').'"'))->toBeGreaterThanOrEqual(2);
 });
