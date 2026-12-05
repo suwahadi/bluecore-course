@@ -6,8 +6,6 @@ use App\Enums\OrderStatus;
 use App\Enums\SignupSource;
 use App\Enums\UserRole;
 use App\Notifications\ResetPasswordNotification;
-use App\Notifications\VerifyEmailNotification;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
@@ -18,7 +16,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password', 'phone', 'signup_source', 'signup_landing'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
@@ -42,11 +40,6 @@ class User extends Authenticatable implements MustVerifyEmail
         $label = $this->signup_source->label();
 
         return $this->signup_landing ? $label.' ('.$this->signup_landing.')' : $label;
-    }
-
-    public function sendEmailVerificationNotification(): void
-    {
-        $this->notify(new VerifyEmailNotification);
     }
 
     public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void

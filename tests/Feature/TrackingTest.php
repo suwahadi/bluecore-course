@@ -46,14 +46,12 @@ it('sends sign_up and CompleteRegistration once after registering, without perso
     expect(implode("\n", $scripts[1]))->not->toContain('Sari Lestari')->not->toContain('sari@contoh.id')->not->toContain('08123456789');
 });
 
-it('keeps trackers off pages whose URL carries a reset token or a verification hash', function () {
+it('keeps trackers off pages whose URL carries a reset token', function () {
     Settings::set(['ga4_measurement_id' => 'G-ABC123', 'meta_pixel_id' => '1234567890']);
 
     $reset = $this->get('/reset-password/token-rahasia?email=sari@contoh.id')->assertOk()->getContent();
-    $verify = $this->get('/email/verify/1/'.sha1('sari@contoh.id').'?expires=1&signature=abc')->getContent();
 
-    expect($reset)->not->toContain('googletagmanager')->not->toContain('fbq(')
-        ->and($verify)->not->toContain('googletagmanager')->not->toContain('fbq(');
+    expect($reset)->not->toContain('googletagmanager')->not->toContain('fbq(');
 });
 
 it('keeps the sign_up event until a page with the layout renders, even after redirects', function () {

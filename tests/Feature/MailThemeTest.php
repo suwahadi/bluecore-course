@@ -29,7 +29,7 @@ it('dresses every email in the Bluecore brand', function (string $key) {
         ->toMatch('/Salam,<br\s*\/?>\s*Bluecore Course/')
         ->not->toContain('laravel.com')
         ->not->toContain('Bogor');
-})->with(['verify', 'reset', 'order-created', 'payment-succeeded', 'order-expired', 'access-granted', 'admin-order-paid']);
+})->with(['reset', 'order-created', 'payment-succeeded', 'order-expired', 'access-granted', 'admin-order-paid']);
 
 it('lays out the order breakdown as a table with the total emphasised', function () {
     $html = previewHtml('order-created');
@@ -52,5 +52,5 @@ it('keeps space between a summary label and its value', function () {
 });
 
 it('uses a PNG logo that every mail app can show', function () {
-    expect(previewHtml('verify'))->toContain('src="'.asset('images/logo-email.png').'"');
+    expect(previewHtml('reset'))->toContain('src="'.asset('images/logo-email.png').'"');
 });

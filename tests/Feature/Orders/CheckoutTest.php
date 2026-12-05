@@ -25,10 +25,8 @@ function fakeInvoice(): void
     Http::fake(['*/api/merchant/createInvoice' => Http::response(['reference' => 'DS12345REF', 'paymentUrl' => 'https://app-sandbox.duitku.com/pay/DS12345REF', 'statusCode' => '00'])]);
 }
 
-it('asks guests to sign up and unverified users to verify', function () {
+it('asks guests to sign up before checkout', function () {
     $this->get('/courses/lele-galon/checkout')->assertStatus(401)->assertSee('next='.urlencode('/courses/lele-galon/checkout'), false);
-    $this->actingAs(User::factory()->unverified()->create())->get('/courses/lele-galon/checkout')->assertRedirect(route('verification.notice'));
-    $this->actingAs(User::factory()->unverified()->create())->post('/courses/lele-galon/checkout')->assertRedirect(route('verification.notice'));
 });
 
 it('shows the order summary with the admin fee and total', function () {

@@ -19,14 +19,11 @@ use App\Http\Middleware\EnsureScalarAuthInput;
 use App\Models\Page;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
-use Laravel\Fortify\Http\Controllers\EmailVerificationNotificationController;
-use Laravel\Fortify\Http\Controllers\EmailVerificationPromptController;
 use Laravel\Fortify\Http\Controllers\NewPasswordController;
 use Laravel\Fortify\Http\Controllers\PasswordController;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 use Laravel\Fortify\Http\Controllers\ProfileInformationController;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
-use Laravel\Fortify\Http\Controllers\VerifyEmailController;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -59,7 +56,7 @@ Route::middleware(['guest', EnsureScalarAuthInput::class])->group(function () {
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:5,1,reset-password')->name('password.update');
 });
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::get('/courses/{course:slug}/checkout', [CheckoutController::class, 'show'])->middleware('throttle:20,1,checkout-show')->name('checkout.show');
     Route::post('/courses/{course:slug}/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1,checkout')->name('checkout.store');
     Route::get('/courses/{course:slug}/materials/{material}', MaterialDownloadController::class)->scopeBindings()->name('materials.download');
@@ -79,9 +76,6 @@ Route::middleware(['auth', EnsureScalarAuthInput::class])->group(function () {
     Route::get('/order/{order}/status', [OrderController::class, 'status'])->middleware('throttle:60,1,order-status')->name('order.status');
     Route::post('/order/{order}/refresh', [OrderController::class, 'refresh'])->middleware('throttle:10,1,order-action')->name('order.refresh');
     Route::post('/order/{order}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:10,1,order-action')->name('order.cancel');
-    Route::get('/email/verify', EmailVerificationPromptController::class)->name('verification.notice');
-    Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)->middleware(['signed', 'throttle:6,1,verify-email'])->name('verification.verify');
-    Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->middleware('throttle:6,1,verification-send')->name('verification.send');
 
     Route::view('/account', 'account.show')->name('account');
     Route::put('/user/profile-information', [ProfileInformationController::class, 'update'])->middleware('throttle:6,1,profile')->name('user-profile-information.update');

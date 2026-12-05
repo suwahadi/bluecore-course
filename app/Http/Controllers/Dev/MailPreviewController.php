@@ -13,7 +13,6 @@ use App\Notifications\OrderCreatedNotification;
 use App\Notifications\OrderExpiredNotification;
 use App\Notifications\PaymentSucceededNotification;
 use App\Notifications\ResetPasswordNotification;
-use App\Notifications\VerifyEmailNotification;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\View\View;
 
@@ -50,7 +49,6 @@ class MailPreviewController extends Controller
         ])->setRelation('course', $course)->setRelation('user', $buyer);
 
         return [
-            'verify' => ['label' => 'Verifikasi email', 'message' => fn () => (new VerifyEmailNotification)->toMail($buyer)],
             'reset' => ['label' => 'Atur ulang kata sandi', 'message' => fn () => (new ResetPasswordNotification('contoh-token'))->toMail($buyer)],
             'order-created' => ['label' => 'Pesanan dibuat', 'message' => fn () => (new OrderCreatedNotification($order(OrderStatus::Pending)))->toMail($buyer)],
             'payment-succeeded' => ['label' => 'Pembayaran berhasil', 'message' => fn () => (new PaymentSucceededNotification($order(OrderStatus::Paid)))->toMail($buyer)],

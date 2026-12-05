@@ -31,12 +31,11 @@ function progressFor(CourseSegment $segment, array $attributes): SegmentProgress
     return SegmentProgress::factory()->create(['user_id' => test()->buyer->id, 'course_segment_id' => $segment->id, ...$attributes]);
 }
 
-it('asks guests to sign up and unverified users to verify', function () {
+it('asks guests to sign up before learning', function () {
     $url = learnUrl($this->segments[0]);
 
     $this->get($url)->assertStatus(401)->assertSee('next='.urlencode($url), false);
     $this->get(learnUrl())->assertStatus(401);
-    $this->actingAs(User::factory()->unverified()->create())->get($url)->assertRedirect(route('verification.notice'));
 });
 
 it('refuses users without access and lets admins in', function () {

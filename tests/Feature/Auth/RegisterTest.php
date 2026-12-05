@@ -17,7 +17,7 @@ function registrationInput(array $overrides = []): array
     ], $overrides);
 }
 
-it('registers a user, cleans the phone, logs in and fires the verification event', function () {
+it('registers a user, cleans the phone, logs in and fires the registered event', function () {
     Event::fake([Registered::class]);
 
     $this->post('/register', registrationInput(['role' => 'admin', 'next' => '/courses/lele/checkout']))

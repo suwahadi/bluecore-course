@@ -7,7 +7,6 @@ use App\Models\Order;
 use App\Models\SegmentProgress;
 use App\Models\User;
 use App\Notifications\AccessGrantedNotification;
-use App\Notifications\VerifyEmailNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -71,7 +70,7 @@ it('refuses non-admins', function () {
     $this->actingAs($user)->get('/admin/users/export')->assertForbidden();
 });
 
-it('edits a user and asks for a new verification when the email changes', function () {
+it('edits a user and clears verification when the email changes', function () {
     Notification::fake();
     $user = User::factory()->create(['email' => 'lama@contoh.id']);
 
@@ -80,7 +79,7 @@ it('edits a user and asks for a new verification when the email changes', functi
         ->assertSessionHas('status', 'Pengguna disimpan.');
 
     expect($user->fresh())->name->toBe('Nama Baru')->email->toBe('baru@contoh.id')->phone->toBe('08123456789')->email_verified_at->toBeNull();
-    Notification::assertSentTo($user, VerifyEmailNotification::class);
+    Notification::assertNothingSent();
 });
 
 it('keeps verification when the email stays the same and allows an empty phone', function () {

@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use App\Notifications\VerifyEmailNotification;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 
@@ -18,7 +17,7 @@ it('shows both forms with the PRD helper texts and current values', function () 
         ->assertSeeText('Akun')
         ->assertSeeText('Profil')
         ->assertSeeText('Ganti kata sandi')
-        ->assertSeeText('Mengganti email akan meminta verifikasi ulang.')
+        ->assertDontSeeText('Mengganti email akan meminta verifikasi ulang.')
         ->assertDontSeeText('Format 08xx atau 628xx.')
         ->assertDontSeeText('Minimal 8 karakter.')
         ->assertSee('value="budi@contoh.id"', false)
@@ -38,14 +37,14 @@ it('updates the profile and shows the toast', function () {
     $this->actingAs($user)->withSession(['status' => 'profile-information-updated'])->get('/account')->assertSee('Profil disimpan.', false);
 });
 
-it('clears verification and resends when the email changes', function () {
+it('clears verification without sending an email when the email changes', function () {
     Notification::fake();
     $user = User::factory()->create(['email' => 'budi@contoh.id']);
 
     $this->actingAs($user)->put('/user/profile-information', profileInput(['email' => 'BUDI.BARU@contoh.id']));
 
     expect($user->fresh()->email)->toBe('budi.baru@contoh.id')->and($user->fresh()->hasVerifiedEmail())->toBeFalse();
-    Notification::assertSentTo($user, VerifyEmailNotification::class);
+    Notification::assertNothingSent();
 });
 
 it('does not resend when the email stays the same', function () {

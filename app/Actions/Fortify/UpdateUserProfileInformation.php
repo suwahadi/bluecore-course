@@ -38,9 +38,5 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'phone' => $input['phone'],
             ...($emailChanged ? ['email_verified_at' => null] : []),
         ])->save();
-
-        if ($emailChanged) {
-            $user->sendEmailVerificationNotification();
-        }
     }
 }

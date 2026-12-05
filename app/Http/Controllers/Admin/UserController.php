@@ -59,10 +59,6 @@ class UserController extends Controller
                 ->withErrors(['role' => 'Minimal harus ada satu admin.'], 'user-'.$user->id);
         }
 
-        if ($emailChanged) {
-            $user->sendEmailVerificationNotification();
-        }
-
         return back()->with('status', 'Pengguna disimpan.');
     }
 

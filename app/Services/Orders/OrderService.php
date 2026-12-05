@@ -84,7 +84,7 @@ class OrderService
             $locked->user->notify(new PaymentSucceededNotification($locked));
 
             if ($confirmedBy === null) {
-                Notification::send($this->verifiedAdmins(), new AdminOrderPaidNotification($locked));
+                Notification::send($this->admins(), new AdminOrderPaidNotification($locked));
             } else {
                 Log::info('Admin marked order paid', ['order_number' => $locked->order_number, 'admin_id' => $confirmedBy->id]);
             }
@@ -175,8 +175,8 @@ class OrderService
         return Order::query()->with(['user', 'course'])->whereKey($order->id)->lockForUpdate()->firstOrFail();
     }
 
-    private function verifiedAdmins()
+    private function admins()
     {
-        return User::query()->where('role', UserRole::Admin)->whereNotNull('email_verified_at')->get();
+        return User::query()->where('role', UserRole::Admin)->get();
     }
 }

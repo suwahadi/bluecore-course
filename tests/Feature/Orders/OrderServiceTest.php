@@ -51,7 +51,7 @@ it('creates no order for a course the user already owns', function () {
 
 it('marks an order paid once, grants access and sends both emails', function () {
     $admin = User::factory()->admin()->create();
-    User::factory()->admin()->unverified()->create();
+    $unverifiedAdmin = User::factory()->admin()->unverified()->create();
     $order = Order::factory()->for($this->user)->for($this->course)->create();
 
     expect($this->service->markPaid($order, 'SP', 'DS1'))->toBeTrue()
@@ -62,7 +62,8 @@ it('marks an order paid once, grants access and sends both emails', function () 
         ->and(Enrollment::query()->where(['user_id' => $this->user->id, 'course_id' => $this->course->id, 'order_id' => $order->id])->count())->toBe(1);
     Notification::assertSentToTimes($this->user, PaymentSucceededNotification::class, 1);
     Notification::assertSentTo($admin, AdminOrderPaidNotification::class);
-    Notification::assertCount(2);
+    Notification::assertSentTo($unverifiedAdmin, AdminOrderPaidNotification::class);
+    Notification::assertCount(3);
 });
 
 it('records an admin override without telling the admins', function () {

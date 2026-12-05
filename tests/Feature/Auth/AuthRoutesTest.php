@@ -9,8 +9,6 @@ it('throttles each auth endpoint as the PRD requires', function (string $name, s
     ['register.store', 'throttle:5,1,register'],
     ['password.email', 'throttle:3,1,forgot-password'],
     ['password.update', 'throttle:5,1,reset-password'],
-    ['verification.send', 'throttle:6,1,verification-send'],
-    ['verification.verify', 'throttle:6,1,verify-email'],
     ['user-profile-information.update', 'throttle:6,1,profile'],
     ['user-password.update', 'throttle:6,1,password'],
 ]);

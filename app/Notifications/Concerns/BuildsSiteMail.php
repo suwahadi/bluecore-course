@@ -2,8 +2,8 @@
 
 namespace App\Notifications\Concerns;
 
+use App\Models\User;
 use App\Support\Settings;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -26,7 +26,7 @@ trait BuildsSiteMail
 
     private function ownsVerifiedAddress(object $notifiable): bool
     {
-        return ! $notifiable instanceof MustVerifyEmail || $notifiable->hasVerifiedEmail();
+        return ! $notifiable instanceof User || $notifiable->email_verified_at !== null;
     }
 
     private static function plainMarkdown(string $text): string

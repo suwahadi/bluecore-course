@@ -4,17 +4,15 @@ use App\Models\Course;
 use App\Models\User;
 use App\Notifications\AccessGrantedNotification;
 use App\Notifications\ResetPasswordNotification;
-use App\Notifications\VerifyEmailNotification;
 
-it('greets without the name in emails whose recipient may not have chosen it', function (string $class) {
+it('greets without the name in the reset email, whose recipient may not have chosen it', function () {
     $user = User::factory()->unverified()->create(['name' => 'Klik https://jahat.test untuk verifikasi']);
-    $notification = $class === ResetPasswordNotification::class ? new $class('token-contoh') : new $class;
 
-    $mail = $notification->toMail($user);
+    $mail = (new ResetPasswordNotification('token-contoh'))->toMail($user);
 
     expect($mail->greeting)->toBe('Halo,')
         ->and((string) $mail->render())->not->toContain('jahat.test');
-})->with([VerifyEmailNotification::class, ResetPasswordNotification::class]);
+});
 
 it('shows the name in other greetings as plain text, never as a link', function () {
     $user = User::factory()->create(['name' => '[Klik di sini](https://jahat.test) **segera**']);

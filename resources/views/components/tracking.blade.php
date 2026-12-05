@@ -3,7 +3,7 @@
     $ga4 = \App\Support\Settings::get('ga4_measurement_id');
     $pixel = \App\Support\Settings::get('meta_pixel_id');
     $enabled = ($ga4 || $pixel)
-        && ! request()->routeIs('admin.*', 'password.reset', 'verification.verify')
+        && ! request()->routeIs('admin.*', 'password.reset')
         && ! request()->is('admin', 'admin/*')
         && ! auth()->user()?->isAdmin();
     $events = $enabled ? Tracking::pull() : [];
