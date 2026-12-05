@@ -36,7 +36,7 @@ function logoUpload(int $width = 900, int $height = 300): UploadedFile
 it('shows every panel with the PRD labels and help texts', function () {
     $this->actingAs($this->admin)->get('/admin/settings')
         ->assertOk()
-        ->assertSeeInOrder(['Identitas', 'Kontak', 'Sosial', 'Marketplace', 'Pembayaran', 'Beranda', 'Video gratis', 'Pelacakan'])
+        ->assertSeeInOrder(['Identitas', 'Kontak', 'Sosial', 'Marketplace', 'Pembayaran', 'Beranda', 'Video gratis', 'SEO', 'Pelacakan'])
         ->assertSeeText('Slogan (di bawah nama situs pada logo dan footer)')
         ->assertSeeText('Deskripsi singkat (meta)')
         ->assertSeeText('Nama perusahaan untuk hak cipta')
@@ -191,4 +191,71 @@ it('marks draft landing pages and leaves out pages whose link is not a video', f
     $this->actingAs($this->admin)->get('/admin/settings')
         ->assertSeeText('Lele Draf (/lele-draf, draf)')
         ->assertDontSeeText('Tautan Lama (/tautan-lama)');
+});
+
+it('shows the SEO panel for the home, catalog and contact pages', function () {
+    $this->actingAs($this->admin)->get('/admin/settings')
+        ->assertSeeInOrder(['SEO', 'Kosongkan untuk memakai nama dan deskripsi situs.', 'Beranda', 'Judul SEO', 'Deskripsi SEO', 'Kata kunci', 'Gambar untuk dibagikan', 'Katalog kursus', 'Kontak', 'Pelacakan'])
+        ->assertSee('name="seo_home_title"', false)
+        ->assertSee('name="seo_courses_description"', false)
+        ->assertSee('name="seo_contact_keywords"', false)
+        ->assertSee('name="seo_contact_image_upload"', false);
+});
+
+it('saves the SEO text of all three pages', function () {
+    saveSettings([
+        'seo_home_title' => 'Kursus Budidaya Ikan Online',
+        'seo_home_description' => 'Belajar budidaya dari praktisi.',
+        'seo_home_keywords' => 'budidaya, ikan',
+        'seo_courses_title' => 'Katalog Kursus Bluecore',
+        'seo_contact_title' => 'Hubungi Bluecore',
+    ])->assertSessionHasNoErrors();
+
+    expect(Settings::get('seo_home_title'))->toBe('Kursus Budidaya Ikan Online')
+        ->and(Settings::get('seo_home_description'))->toBe('Belajar budidaya dari praktisi.')
+        ->and(Settings::get('seo_home_keywords'))->toBe('budidaya, ikan')
+        ->and(Settings::get('seo_courses_title'))->toBe('Katalog Kursus Bluecore')
+        ->and(Settings::get('seo_contact_title'))->toBe('Hubungi Bluecore')
+        ->and(Settings::get('seo_contact_description'))->toBeNull();
+});
+
+it('rejects SEO settings that are too long', function () {
+    saveSettings(['seo_contact_title' => str_repeat('a', 71), 'seo_home_description' => str_repeat('b', 161), 'seo_courses_keywords' => str_repeat('c', 256)])
+        ->assertSessionHasErrors([
+            'seo_contact_title' => 'Judul SEO maksimal 70 karakter.',
+            'seo_home_description' => 'Deskripsi SEO maksimal 160 karakter.',
+            'seo_courses_keywords' => 'Kata kunci maksimal 255 karakter.',
+        ]);
+});
+
+it('stores and removes a share image per page without touching the logo', function () {
+    Storage::disk('public')->put('site/logo-lama.webp', 'x');
+    Settings::set(['logo' => 'site/logo-lama.webp']);
+
+    saveSettings(['seo_home_image_upload' => logoUpload(1600, 840)])->assertSessionHasNoErrors();
+    $stored = Settings::get('seo_home_image');
+
+    expect($stored)->toStartWith('seo/')->toEndWith('.webp')
+        ->and(Settings::get('logo'))->toBe('site/logo-lama.webp');
+    Storage::disk('public')->assertExists($stored);
+    expect(getimagesize(Storage::disk('public')->path($stored))[0])->toBe(1200);
+
+    saveSettings(['seo_home_image' => 'site/logo-lama.webp'])->assertSessionHasNoErrors();
+    expect(Settings::get('seo_home_image'))->toBe($stored);
+
+    saveSettings(['remove_seo_home_image' => '1'])->assertSessionHasNoErrors();
+    expect(Settings::get('seo_home_image'))->toBeNull();
+    Storage::disk('public')->assertMissing($stored);
+    Storage::disk('public')->assertExists('site/logo-lama.webp');
+});
+
+it('reads the SEO settings of a page with a public image URL', function () {
+    Settings::set(['seo_courses_title' => 'Katalog', 'seo_courses_image' => 'seo/katalog.webp']);
+
+    expect(App\Support\StaticSeo::for('courses'))->toBe([
+        'seoTitle' => 'Katalog',
+        'description' => null,
+        'keywords' => null,
+        'image' => Storage::disk('public')->url('seo/katalog.webp'),
+    ])->and(App\Support\StaticSeo::for('home')['image'])->toBeNull();
 });

@@ -78,6 +78,28 @@
         </section>
 
         <section class="panel">
+            <h2 class="panel-title">SEO</h2>
+            <p class="field__help">Kosongkan untuk memakai nama dan deskripsi situs.</p>
+            @foreach (['home' => 'Beranda', 'courses' => 'Katalog kursus', 'contact' => 'Kontak'] as $seoPage => $seoLabel)
+                <div class="form-grid form-grid--2">
+                    <h3 class="form-subtitle field--full">{{ $seoLabel }}</h3>
+                    <x-field :name="'seo_'.$seoPage.'_title'" label="Judul SEO" :value="$settings['seo_'.$seoPage.'_title']" :full="true" maxlength="70" />
+                    <x-field :name="'seo_'.$seoPage.'_description'" label="Deskripsi SEO" type="textarea" :value="$settings['seo_'.$seoPage.'_description']" :full="true" rows="2" maxlength="160" />
+                    <x-field :name="'seo_'.$seoPage.'_keywords'" label="Kata kunci" :value="$settings['seo_'.$seoPage.'_keywords']" help="Pisahkan dengan koma." :full="true" maxlength="255" />
+                    <div class="thumb-field field--full">
+                        @if ($settings['seo_'.$seoPage.'_image'])
+                            <img class="thumb thumb--rounded" src="{{ Storage::disk('public')->url($settings['seo_'.$seoPage.'_image']) }}" alt="" width="168" height="88">
+                        @endif
+                        <x-field :name="'seo_'.$seoPage.'_image_upload'" label="Gambar untuk dibagikan" type="file" help="Ukuran ideal 1200 x 630 piksel." accept="image/jpeg,image/png,image/webp" />
+                    </div>
+                    @if ($settings['seo_'.$seoPage.'_image'])
+                        <x-checkbox :name="'remove_seo_'.$seoPage.'_image'" label="Hapus gambar" />
+                    @endif
+                </div>
+            @endforeach
+        </section>
+
+        <section class="panel">
             <h2 class="panel-title">Pelacakan</h2>
             <div class="form-grid form-grid--2">
                 <x-field name="ga4_measurement_id" label="ID pengukuran Google Analytics 4" :value="$settings['ga4_measurement_id']" placeholder="G-XXXXXXXXXX" autocapitalize="characters" spellcheck="false" />

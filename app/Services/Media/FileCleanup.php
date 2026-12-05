@@ -17,13 +17,15 @@ class FileCleanup
         }
     }
 
-    public static function onFailure(string $disk, ?string $path, callable $work): mixed
+    public static function onFailure(string $disk, string|array|null $paths, callable $work): mixed
     {
         try {
             return $work();
         } catch (Throwable $exception) {
-            if ($path !== null) {
-                Storage::disk($disk)->delete($path);
+            $paths = array_values(array_filter((array) $paths));
+
+            if ($paths !== []) {
+                Storage::disk($disk)->delete($paths);
             }
 
             throw $exception;

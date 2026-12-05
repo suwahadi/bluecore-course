@@ -133,6 +133,66 @@ return [
         'default' => null,
         'rules' => ['nullable', 'integer'],
     ],
+    'seo_home_title' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:70'],
+    ],
+    'seo_home_description' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:160'],
+    ],
+    'seo_home_keywords' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:255'],
+    ],
+    'seo_home_image' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:255'],
+    ],
+    'seo_courses_title' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:70'],
+    ],
+    'seo_courses_description' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:160'],
+    ],
+    'seo_courses_keywords' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:255'],
+    ],
+    'seo_courses_image' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:255'],
+    ],
+    'seo_contact_title' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:70'],
+    ],
+    'seo_contact_description' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:160'],
+    ],
+    'seo_contact_keywords' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:255'],
+    ],
+    'seo_contact_image' => [
+        'type' => 'string',
+        'default' => null,
+        'rules' => ['nullable', 'string', 'max:255'],
+    ],
     'ga4_measurement_id' => [
         'type' => 'string',
         'default' => null,

@@ -9,6 +9,7 @@ use App\Models\Course;
 use App\Models\Page;
 use App\Services\Media\FileCleanup;
 use App\Services\Media\ImageService;
+use App\Services\Media\SeoImage;
 use App\Support\Settings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    public const LOGO_WIDTH = 400;
+    public const IMAGE_SETTINGS = ['logo' => 400, 'seo_home_image' => 1200, 'seo_courses_image' => 1200, 'seo_contact_image' => 1200];
 
     public function edit(): View
     {
@@ -34,25 +35,42 @@ class SettingController extends Controller
     public function update(SettingsRequest $request, ImageService $images): RedirectResponse
     {
         $values = $request->settingValues();
-        $currentLogo = Settings::get('logo');
-        $newLogo = $request->hasFile('logo_upload') ? $images->storeWebp($request->file('logo_upload'), 'site', self::LOGO_WIDTH) : null;
+        $uploads = $this->storeUploads($request, $images);
+        $replaced = [];
 
-        if ($newLogo !== null || ($request->boolean('remove_logo') && $currentLogo !== null)) {
-            $values['logo'] = $newLogo;
+        foreach (array_keys(self::IMAGE_SETTINGS) as $key) {
+            $current = Settings::get($key);
+
+            if (array_key_exists($key, $uploads) || ($request->boolean('remove_'.$key) && $current !== null)) {
+                $values[$key] = $uploads[$key] ?? null;
+                $replaced[] = $current;
+            }
         }
 
         $changedKeys = array_keys(array_filter($values, fn ($value, string $key) => (string) Settings::get($key) !== (string) $value, ARRAY_FILTER_USE_BOTH));
 
-        FileCleanup::onFailure('public', $newLogo, fn () => DB::transaction(function () use ($values, $currentLogo) {
-            if (array_key_exists('logo', $values)) {
-                FileCleanup::afterCommit('public', $currentLogo);
-            }
-
+        FileCleanup::onFailure('public', array_values($uploads), fn () => DB::transaction(function () use ($values, $replaced) {
+            FileCleanup::afterCommit('public', ...$replaced);
             Settings::set($values);
         }));
 
         Log::info('Admin updated settings', ['admin_id' => $request->user()->id, 'keys' => $changedKeys]);
 
         return back()->with('status', 'Pengaturan disimpan.');
+    }
+
+    private function storeUploads(SettingsRequest $request, ImageService $images): array
+    {
+        $stored = [];
+
+        foreach (self::IMAGE_SETTINGS as $key => $width) {
+            $file = $request->file($key.'_upload');
+
+            if ($file !== null) {
+                $stored[$key] = FileCleanup::onFailure('public', array_values($stored), fn () => $images->storeWebp($file, $key === 'logo' ? 'site' : SeoImage::DIRECTORY, $width));
+            }
+        }
+
+        return $stored;
     }
 }

@@ -3,8 +3,11 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\CourseStatus;
+use App\Http\Controllers\Admin\SettingController;
+use App\Support\StaticSeo;
 use App\Support\UploadRules;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class SettingsRequest extends FormRequest
@@ -23,14 +26,25 @@ class SettingsRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge(collect(StaticSeo::PAGES)
+            ->flatMap(fn (string $page) => ["seo_{$page}_title", "seo_{$page}_description", "seo_{$page}_keywords"])
+            ->filter(fn (string $key) => is_string($this->input($key)))
+            ->mapWithKeys(fn (string $key) => [$key => Str::squish($this->input($key)) ?: null])
+            ->all());
+    }
+
     public function rules(): array
     {
-        $rules = collect(config('settings'))->except('logo')->map(fn (array $definition) => $definition['rules'])->all();
+        $rules = collect(config('settings'))->except(array_keys(SettingController::IMAGE_SETTINGS))->map(fn (array $definition) => $definition['rules'])->all();
 
         $rules['featured_course_id'] = ['nullable', 'integer', Rule::exists('courses', 'id')->where('status', CourseStatus::Published->value)];
         $rules['free_video_page_id'] = ['nullable', 'integer', Rule::exists('pages', 'id')->whereNotNull('youtube_url')];
-        $rules['logo_upload'] = UploadRules::image();
-        $rules['remove_logo'] = ['nullable', 'boolean'];
+        foreach (array_keys(SettingController::IMAGE_SETTINGS) as $key) {
+            $rules[$key.'_upload'] = UploadRules::image();
+            $rules['remove_'.$key] = ['nullable', 'boolean'];
+        }
 
         return $rules;
     }
@@ -71,12 +85,24 @@ class SettingsRequest extends FormRequest
             'ga4_measurement_id.regex' => 'ID Google Analytics harus diawali G-.',
             'meta_pixel_id.regex' => 'ID Meta Pixel hanya berisi angka.',
             ...$links,
-            ...UploadRules::imageMessages('logo_upload'),
+            ...$this->seoMessages(),
+            ...collect(array_keys(SettingController::IMAGE_SETTINGS))->flatMap(fn (string $key) => UploadRules::imageMessages($key.'_upload'))->all(),
         ];
     }
 
     public function settingValues(): array
     {
-        return collect($this->validated())->except(['logo_upload', 'remove_logo'])->all();
+        return collect($this->validated())
+            ->except(collect(array_keys(SettingController::IMAGE_SETTINGS))->flatMap(fn (string $key) => [$key.'_upload', 'remove_'.$key])->all())
+            ->all();
+    }
+
+    private function seoMessages(): array
+    {
+        return collect(StaticSeo::PAGES)->flatMap(fn (string $page) => [
+            "seo_{$page}_title.max" => 'Judul SEO maksimal 70 karakter.',
+            "seo_{$page}_description.max" => 'Deskripsi SEO maksimal 160 karakter.',
+            "seo_{$page}_keywords.max" => 'Kata kunci maksimal 255 karakter.',
+        ])->all();
     }
 }
