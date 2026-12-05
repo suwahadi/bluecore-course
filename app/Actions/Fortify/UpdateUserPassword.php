@@ -13,7 +13,7 @@ class UpdateUserPassword implements UpdatesUserPasswords
     public function update(User $user, array $input): void
     {
         Validator::make($input, [
-            'current_password' => ['required', 'string', 'current_password:web'],
+            ...($user->hasPassword() ? ['current_password' => ['required', 'string', 'current_password:web']] : []),
             ...$this->passwordRules(),
         ], [
             'current_password.required' => 'Kata sandi saat ini wajib diisi.',

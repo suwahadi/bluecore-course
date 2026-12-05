@@ -4,6 +4,7 @@
 <x-layouts.app title="Daftar" :noindex="true">
     <x-auth-panel title="Buat akun" :wide="true">
         <x-form action="{{ route('register.store') }}" :columns="2">
+            <x-google-button :next="$next" class="field--full" />
             @if ($next)
                 <input type="hidden" name="next" value="{{ $next }}">
             @endif

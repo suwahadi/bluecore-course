@@ -397,6 +397,13 @@ table { border-collapse: collapse; width: 100%; }
 .btn--small { min-height: 36px; padding: 6px 14px; font-size: 14px; }
 .btn-icon { width: 36px; min-height: 36px; padding: 0; }
 .btn--block { width: 100%; }
+.btn--google { --bg: #FFFFFF; --fg: #1F1F1F; --bd: #747775; --bg-h: #F2F4F7; --fg-h: #1F1F1F; --bd-h: #5F6368; --bg-a: #E3E7EC; font-weight: 500; }
+.btn--google:active { border-color: var(--bd-h); }
+
+.google-auth { display: grid; gap: 12px; }
+.google-auth__consent { margin: 0; font-size: 13px; text-align: center; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 14px; color: var(--ink-soft); }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
 
 .btn:is([disabled], [aria-disabled="true"]) { --bg-h: var(--bg); --fg-h: var(--fg); --bd-h: var(--bd); --bg-a: var(--bg); opacity: 0.45; cursor: not-allowed; }
 .btn:is([disabled], [aria-disabled="true"]):active { transform: none; }

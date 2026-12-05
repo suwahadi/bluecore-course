@@ -20,7 +20,9 @@
                 <x-form method="PUT" action="{{ route('user-password.update') }}" class="panel panel--form">
                     <h2 class="panel-title">Ganti kata sandi</h2>
                     <input type="email" name="username" value="{{ $user->email }}" autocomplete="username" hidden>
-                    <x-password-input name="current_password" label="Kata sandi saat ini" bag="updatePassword" autocomplete="current-password" required />
+                    @if ($user->hasPassword())
+                        <x-password-input name="current_password" label="Kata sandi saat ini" bag="updatePassword" autocomplete="current-password" required />
+                    @endif
                     <x-password-input name="password" label="Kata sandi baru" bag="updatePassword" autocomplete="new-password" required />
                     <x-password-input name="password_confirmation" label="Ulangi kata sandi baru" bag="updatePassword" autocomplete="new-password" required />
                     <div class="btn-row">

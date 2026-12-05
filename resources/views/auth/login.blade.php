@@ -4,6 +4,7 @@
 <x-layouts.app title="Masuk" :noindex="true">
     <x-auth-panel title="Masuk">
         <x-form action="{{ route('login.store') }}">
+            <x-google-button :next="$next" :consent="true" />
             @if ($next)
                 <input type="hidden" name="next" value="{{ $next }}">
             @endif

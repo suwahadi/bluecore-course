@@ -239,7 +239,34 @@ document.addEventListener('submit', (event) => {
     });
 });
 
+document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[data-pending-link]');
+
+    if (!link) {
+        return;
+    }
+
+    if (link.getAttribute('aria-busy') === 'true') {
+        event.preventDefault();
+
+        return;
+    }
+
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+
+    link.dataset.idleLabel = link.innerHTML;
+    link.setAttribute('aria-busy', 'true');
+    link.textContent = pendingLabel;
+});
+
 window.addEventListener('pageshow', () => {
+    document.querySelectorAll('a[data-pending-link][aria-busy="true"]').forEach((link) => {
+        link.removeAttribute('aria-busy');
+        link.innerHTML = link.dataset.idleLabel ?? link.innerHTML;
+    });
+
     document.querySelectorAll('form[data-busy="true"]').forEach((form) => {
         delete form.dataset.busy;
         form.querySelectorAll('input[data-carried-submitter]').forEach((input) => input.remove());

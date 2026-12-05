@@ -19,6 +19,7 @@
                         <x-form :action="route('register.store')" :columns="2" id="lead-panel-register" role="tabpanel" aria-labelledby="lead-tab-register" x-bind:hidden="tab !== 'register'" :hidden="$activeForm !== 'register'">
                             <input type="hidden" name="next" value="/{{ $page->slug }}">
                             <input type="hidden" name="_form" value="register">
+                            <x-google-button :next="'/'.$page->slug" class="field--full" />
                             @include('auth.partials.register-fields', ['prefix' => 'lead-register-', 'bag' => $activeForm === 'register' ? 'default' : 'none'])
                             <div class="btn-row field--full">
                                 <button type="submit" class="btn btn--primary btn--block">Daftar &amp; tonton gratis</button>
@@ -29,6 +30,7 @@
                         <x-form :action="route('login.store')" id="lead-panel-login" role="tabpanel" aria-labelledby="lead-tab-login" x-bind:hidden="tab !== 'login'" :hidden="$activeForm !== 'login'">
                             <input type="hidden" name="next" value="/{{ $page->slug }}">
                             <input type="hidden" name="_form" value="login">
+                            <x-google-button :next="'/'.$page->slug" :consent="true" />
                             @include('auth.partials.login-fields', ['prefix' => 'lead-login-', 'bag' => $activeForm === 'login' ? 'default' : 'none'])
                             <div class="btn-row">
                                 <button type="submit" class="btn btn--primary btn--block">Masuk dan tonton</button>

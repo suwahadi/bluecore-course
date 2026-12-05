@@ -133,3 +133,26 @@ it('marks the phone as optional on the account page', function () {
     $this->actingAs(User::factory()->create())->get('/account')
         ->assertSeeText('Nomor telepon (opsional)');
 });
+
+it('lets a password-less account set a password without the current one', function () {
+    $user = User::factory()->create();
+    $user->forceFill(['password' => null, 'google_id' => 'google-123'])->save();
+
+    $this->actingAs($user)->get('/account')
+        ->assertDontSeeText('Kata sandi saat ini')
+        ->assertDontSee('name="current_password"', false);
+
+    $this->actingAs($user)->put('/user/password', ['password' => 'rahasiabaru1', 'password_confirmation' => 'rahasiabaru1'])
+        ->assertSessionHasNoErrors();
+
+    expect($user->fresh()->hasPassword())->toBeTrue()
+        ->and(Hash::check('rahasiabaru1', $user->fresh()->password))->toBeTrue();
+});
+
+it('still asks for the current password when the account has one', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get('/account')->assertSeeText('Kata sandi saat ini');
+    $this->actingAs($user)->put('/user/password', ['password' => 'rahasiabaru1', 'password_confirmation' => 'rahasiabaru1'])
+        ->assertSessionHasErrorsIn('updatePassword', ['current_password' => 'Kata sandi saat ini wajib diisi.']);
+});
