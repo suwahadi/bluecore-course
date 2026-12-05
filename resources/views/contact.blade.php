@@ -1,4 +1,7 @@
-<x-layouts.app title="Kontak">
+@php
+    $staticSeo = \App\Support\StaticSeo::for('contact');
+@endphp
+<x-layouts.app title="Kontak" :seo-title="$staticSeo['seoTitle']" :description="$staticSeo['description']" :image="$staticSeo['image']" :keywords="$staticSeo['keywords']">
     <section class="section">
         <div class="wrap">
             <div class="page-head">

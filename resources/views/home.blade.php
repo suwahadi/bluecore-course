@@ -1,12 +1,13 @@
 @php
     use App\Support\Settings;
     $heroEyebrow = Settings::get('hero_eyebrow');
+    $staticSeo = \App\Support\StaticSeo::for('home');
     $heroSubtitle = Settings::get('hero_subtitle');
     $ctaTitle = Settings::get('cta_title');
     $ctaText = Settings::get('cta_text');
     $pitchHtml = \App\Support\Markdown::html(Settings::get('home_courses_text'));
 @endphp
-<x-layouts.app>
+<x-layouts.app :seo-title="$staticSeo['seoTitle']" :description="$staticSeo['description']" :image="$staticSeo['image']" :keywords="$staticSeo['keywords']">
     <section class="section section--hero">
         <div class="wrap hero">
             <div class="hero__copy">

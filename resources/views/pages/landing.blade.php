@@ -1,4 +1,4 @@
-<x-layouts.app :title="$page->title" :noindex="! $page->is_published">
+<x-layouts.app :title="$page->title" :seo-title="$page->seo_title" :description="$page->meta_description" :image="$page->ogImageUrl()" :keywords="$page->meta_keywords" :noindex="! $page->is_published || $page->noindex">
     @if ($videoId)
         @include('pages.landing-body')
     @else

@@ -1,11 +1,12 @@
-@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false])
+@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'seoTitle' => null, 'keywords' => null])
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <x-seo-meta :title="$title" :description="$description" :image="$image" :noindex="$noindex" />
+    <x-seo-meta :title="$title" :description="$description" :image="$image" :noindex="$noindex" :seo-title="$seoTitle" :keywords="$keywords" />
+    {{ $head ?? '' }}
     <x-tracking />
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">

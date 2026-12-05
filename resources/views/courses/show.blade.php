@@ -6,8 +6,15 @@
     $draft = $course->status !== CourseStatus::Published;
     $checkoutPath = '/courses/'.$course->slug.'/checkout';
     $thumbnailUrl = $course->thumbnail_path ? Storage::disk('public')->url($course->thumbnail_path) : null;
+    $seoDescription = $course->meta_description ?: $course->short_description;
+    $seoImage = $course->ogImageUrl() ?: $thumbnailUrl;
 @endphp
-<x-layouts.app :title="$course->title" :description="$course->short_description" :image="$thumbnailUrl" :noindex="$draft">
+<x-layouts.app :title="$course->title" :seo-title="$course->seo_title" :description="$seoDescription" :image="$seoImage" :keywords="$course->meta_keywords" :noindex="$draft || $course->noindex">
+    @unless ($draft)
+        <x-slot:head>
+            <script type="application/ld+json">{!! \App\Support\StructuredData::course($course, $seoDescription, $seoImage) !!}</script>
+        </x-slot:head>
+    @endunless
     <section class="section">
         <div class="wrap course-layout">
             <div class="course-layout__head">

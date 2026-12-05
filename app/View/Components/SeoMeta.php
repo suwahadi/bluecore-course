@@ -9,6 +9,8 @@ use Illuminate\View\View;
 
 class SeoMeta extends Component
 {
+    public string $siteName;
+
     public string $fullTitle;
 
     public string $metaDescription;
@@ -22,10 +24,11 @@ class SeoMeta extends Component
         public ?string $description = null,
         public ?string $image = null,
         public bool $noindex = false,
+        public ?string $seoTitle = null,
+        public ?string $keywords = null,
     ) {
-        $siteName = (string) Settings::get('site_name');
-
-        $this->fullTitle = $title ? $title.': '.$siteName : $siteName;
+        $this->siteName = (string) Settings::get('site_name');
+        $this->fullTitle = filled($seoTitle) ? $seoTitle : ($title ? $title.': '.$this->siteName : $this->siteName);
         $this->metaDescription = $description ?: (string) Settings::get('site_description');
         $this->imageUrl = $image ?: SiteLogo::url();
         $this->canonical = url()->current();
