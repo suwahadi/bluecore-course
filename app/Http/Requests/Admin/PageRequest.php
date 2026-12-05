@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\Page;
 use App\Rules\YouTubeLink;
+use App\Support\SeoRules;
 use App\Support\Slug;
 use Illuminate\Validation\Rule;
 
@@ -18,6 +19,7 @@ class PageRequest extends DialogRequest
         $this->merge([
             'title' => is_string($this->input('title')) ? trim($this->input('title')) : $this->input('title'),
             'slug' => Slug::normalize($this->input('slug')),
+            ...SeoRules::prepare($this->all()),
         ]);
     }
 
@@ -33,6 +35,7 @@ class PageRequest extends DialogRequest
             'is_published' => ['required', 'boolean'],
             'sort_order' => ['required', 'integer', 'min:1'],
             'show_in_footer' => ['required', 'boolean'],
+            ...SeoRules::rules(),
         ];
     }
 
@@ -63,6 +66,7 @@ class PageRequest extends DialogRequest
             'show_in_footer.required' => 'Pilih apakah halaman tampil di footer.',
             'show_in_footer.boolean' => 'Pilih apakah halaman tampil di footer.',
             ...Slug::messages(),
+            ...SeoRules::messages(),
         ];
     }
 }

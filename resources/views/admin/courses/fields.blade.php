@@ -17,3 +17,4 @@
     @endif
     <x-field name="thumbnail" label="Gambar sampul" type="file" accept="image/jpeg,image/png,image/webp" />
 </div>
+@include('admin.partials.seo-fields', ['seoModel' => $course, 'seoTitleHelp' => 'Kosongkan untuk memakai judul kursus.', 'seoDescriptionHelp' => 'Kosongkan untuk memakai deskripsi singkat.'])

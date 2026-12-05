@@ -10,10 +10,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'category_id', 'level', 'badge', 'rating', 'fish_type', 'title', 'slug', 'short_description', 'description', 'thumbnail_path',
-    'price', 'compare_at_price', 'status', 'published_at',
+    'price', 'compare_at_price', 'status', 'published_at', 'seo_title', 'meta_description', 'meta_keywords', 'og_image_path', 'noindex',
 ])]
 class Course extends Model
 {
@@ -31,7 +32,13 @@ class Course extends Model
             'compare_at_price' => 'integer',
             'status' => CourseStatus::class,
             'published_at' => 'datetime',
+            'noindex' => 'boolean',
         ];
+    }
+
+    public function ogImageUrl(): ?string
+    {
+        return $this->og_image_path ? Storage::disk('public')->url($this->og_image_path) : null;
     }
 
     public function slugSourceColumn(): string

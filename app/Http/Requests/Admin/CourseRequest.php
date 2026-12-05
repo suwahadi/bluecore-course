@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\SeoRules;
 use App\Support\Slug;
 use App\Support\UploadRules;
 
@@ -16,6 +17,7 @@ class CourseRequest extends DialogRequest
                 ->map(fn ($value) => is_string($value) ? trim($value) : $value)
                 ->all(),
             'slug' => Slug::normalize($this->input('slug')),
+            ...SeoRules::prepare($this->all()),
         ]);
     }
 
@@ -34,7 +36,13 @@ class CourseRequest extends DialogRequest
             'short_description' => ['nullable', 'string', 'max:300'],
             'description' => ['nullable', 'string', 'max:20000'],
             'thumbnail' => UploadRules::image(),
+            ...SeoRules::rules(),
         ];
+    }
+
+    public function courseAttributes(): array
+    {
+        return $this->safe()->except(['thumbnail', 'og_image', 'remove_og_image']);
     }
 
     public function messages(): array
@@ -67,6 +75,7 @@ class CourseRequest extends DialogRequest
             'description.max' => 'Deskripsi lengkap maksimal 20.000 karakter.',
             ...Slug::messages(),
             ...UploadRules::imageMessages('thumbnail'),
+            ...SeoRules::messages(),
         ];
     }
 }

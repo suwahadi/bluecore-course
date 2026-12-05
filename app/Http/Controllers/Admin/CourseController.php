@@ -28,7 +28,7 @@ class CourseController extends Controller
 
     public function store(CourseRequest $request): RedirectResponse
     {
-        $course = $this->courses->save(new Course(['status' => CourseStatus::Draft]), $request->safe()->except('thumbnail'), $request->file('thumbnail'));
+        $course = $this->courses->save(new Course(['status' => CourseStatus::Draft]), $request->courseAttributes(), $request->file('thumbnail'), $request->file('og_image'), $request->boolean('remove_og_image'));
 
         return redirect()->route('admin.courses.edit', $course)->with('status', 'Kursus disimpan sebagai draf.');
     }
@@ -44,7 +44,7 @@ class CourseController extends Controller
 
     public function update(CourseRequest $request, Course $course): RedirectResponse
     {
-        $this->courses->save($course, $request->safe()->except('thumbnail'), $request->file('thumbnail'));
+        $this->courses->save($course, $request->courseAttributes(), $request->file('thumbnail'), $request->file('og_image'), $request->boolean('remove_og_image'));
 
         return back()->with('status', 'Kursus disimpan.');
     }

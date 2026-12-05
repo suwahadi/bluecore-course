@@ -221,3 +221,93 @@ it('accepts a WebP thumbnail and stores it as WebP', function () {
     expect($course->thumbnail_path)->toMatch('#^courses/[a-z0-9]{14}\.webp$#');
     Storage::disk('public')->assertExists($course->thumbnail_path);
 });
+
+it('saves the SEO fields of a course', function () {
+    $course = Course::factory()->for($this->category)->create();
+
+    $this->actingAs($this->admin)->from(route('admin.courses.edit', $course))
+        ->put(route('admin.courses.update', $course), validCourse([
+            '_modal' => null,
+            'slug' => $course->slug,
+            'seo_title' => '  Kursus Lele Galon untuk Pemula  ',
+            'meta_description' => "Belajar budidaya lele\ndi galon dari nol.",
+            'meta_keywords' => 'lele, galon, budidaya',
+            'noindex' => '1',
+            'og_image' => UploadedFile::fake()->image('og.jpg', 1200, 630),
+        ]))
+        ->assertSessionHasNoErrors();
+
+    $course->refresh();
+    expect($course)->seo_title->toBe('Kursus Lele Galon untuk Pemula')
+        ->meta_description->toBe('Belajar budidaya lele di galon dari nol.')
+        ->meta_keywords->toBe('lele, galon, budidaya')
+        ->noindex->toBeTrue()
+        ->and($course->og_image_path)->toStartWith('seo/')->toEndWith('.webp')
+        ->and($course->ogImageUrl())->toBe(Storage::disk('public')->url($course->og_image_path));
+    Storage::disk('public')->assertExists($course->og_image_path);
+});
+
+it('stores empty SEO fields as null and keeps the course indexed', function () {
+    $course = Course::factory()->for($this->category)->create();
+
+    $this->actingAs($this->admin)->from(route('admin.courses.edit', $course))
+        ->put(route('admin.courses.update', $course), validCourse(['_modal' => null, 'slug' => $course->slug, 'seo_title' => '   ', 'meta_description' => '', 'noindex' => '0']))
+        ->assertSessionHasNoErrors();
+
+    expect($course->fresh())->seo_title->toBeNull()->meta_description->toBeNull()->noindex->toBeFalse()
+        ->and($course->fresh()->ogImageUrl())->toBeNull();
+});
+
+it('replaces and removes the share image and deletes the old file', function () {
+    Storage::disk('public')->put('seo/lama.webp', 'x');
+    $course = Course::factory()->for($this->category)->create(['og_image_path' => 'seo/lama.webp']);
+    $update = fn (array $input) => $this->actingAs($this->admin)->from(route('admin.courses.edit', $course))
+        ->put(route('admin.courses.update', $course), validCourse(['_modal' => null, 'slug' => $course->slug, ...$input]))
+        ->assertSessionHasNoErrors();
+
+    $update(['og_image' => UploadedFile::fake()->image('baru.png', 1200, 630)]);
+    $replaced = $course->fresh()->og_image_path;
+    Storage::disk('public')->assertMissing('seo/lama.webp');
+    Storage::disk('public')->assertExists($replaced);
+
+    $update([]);
+    expect($course->fresh()->og_image_path)->toBe($replaced);
+
+    $update(['remove_og_image' => '1']);
+    expect($course->fresh()->og_image_path)->toBeNull();
+    Storage::disk('public')->assertMissing($replaced);
+});
+
+it('rejects SEO values that are too long', function () {
+    $course = Course::factory()->for($this->category)->create();
+
+    $this->actingAs($this->admin)->from(route('admin.courses.edit', $course))
+        ->put(route('admin.courses.update', $course), validCourse([
+            '_modal' => null,
+            'slug' => $course->slug,
+            'seo_title' => str_repeat('a', 71),
+            'meta_description' => str_repeat('b', 161),
+            'meta_keywords' => str_repeat('c', 256),
+        ]))
+        ->assertSessionHasErrors([
+            'seo_title' => 'Judul SEO maksimal 70 karakter.',
+            'meta_description' => 'Deskripsi SEO maksimal 160 karakter.',
+            'meta_keywords' => 'Kata kunci maksimal 255 karakter.',
+        ]);
+});
+
+it('shows the SEO fields on the course form', function () {
+    $course = Course::factory()->for($this->category)->create(['og_image_path' => 'seo/ada.webp']);
+
+    $this->actingAs($this->admin)->get(route('admin.courses.edit', $course))
+        ->assertSeeInOrder(['SEO', 'Judul SEO', 'Kosongkan untuk memakai judul kursus.', 'Deskripsi SEO', 'Kosongkan untuk memakai deskripsi singkat.', 'Kata kunci', 'Pisahkan dengan koma.', 'Gambar untuk dibagikan', 'Ukuran ideal 1200 x 630 piksel.', 'Hapus gambar', 'Sembunyikan dari mesin pencari']);
+});
+
+it('deletes the share image together with the course', function () {
+    Storage::disk('public')->put('seo/ikut.webp', 'x');
+    $course = Course::factory()->for($this->category)->create(['og_image_path' => 'seo/ikut.webp']);
+
+    $this->actingAs($this->admin)->from('/admin/courses')->delete(route('admin.courses.destroy', $course));
+
+    Storage::disk('public')->assertMissing('seo/ikut.webp');
+});

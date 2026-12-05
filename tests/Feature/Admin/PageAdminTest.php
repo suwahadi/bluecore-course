@@ -185,3 +185,57 @@ it('does not call a page with a non-video link a landing page', function () {
 
     $this->actingAs($this->admin)->get('/admin/pages')->assertOk()->assertDontSee('landing video</div>', false);
 });
+
+it('saves the SEO fields of a page through its dialog', function () {
+    Illuminate\Support\Facades\Storage::fake('public');
+    $page = Page::factory()->create(['slug' => 'tentang-kami', 'sort_order' => 1]);
+
+    $this->actingAs($this->admin)->from('/admin/pages')->put('/admin/pages/'.$page->id, validPage([
+        '_modal' => 'page-'.$page->id,
+        'seo_title' => 'Tentang Bluecore',
+        'meta_description' => 'Siapa kami dan apa yang kami ajarkan.',
+        'meta_keywords' => 'bluecore, tentang',
+        'noindex' => '1',
+        'og_image' => Illuminate\Http\UploadedFile::fake()->image('og.jpg', 1200, 630),
+    ]))->assertSessionHasNoErrors();
+
+    $page->refresh();
+    expect($page)->seo_title->toBe('Tentang Bluecore')->meta_description->toBe('Siapa kami dan apa yang kami ajarkan.')
+        ->meta_keywords->toBe('bluecore, tentang')->noindex->toBeTrue()
+        ->and($page->og_image_path)->toStartWith('seo/')
+        ->and($page->ogImageUrl())->not->toBeNull();
+    Illuminate\Support\Facades\Storage::disk('public')->assertExists($page->og_image_path);
+});
+
+it('removes the share image of a page and deletes it with the page', function () {
+    Illuminate\Support\Facades\Storage::fake('public');
+    Illuminate\Support\Facades\Storage::disk('public')->put('seo/a.webp', 'x');
+    Illuminate\Support\Facades\Storage::disk('public')->put('seo/b.webp', 'x');
+    $page = Page::factory()->create(['slug' => 'tentang-kami', 'sort_order' => 1, 'og_image_path' => 'seo/a.webp']);
+    $other = Page::factory()->create(['slug' => 'lain', 'sort_order' => 2, 'og_image_path' => 'seo/b.webp']);
+
+    $this->actingAs($this->admin)->from('/admin/pages')
+        ->put('/admin/pages/'.$page->id, validPage(['_modal' => 'page-'.$page->id, 'remove_og_image' => '1']))
+        ->assertSessionHasNoErrors();
+    $this->from('/admin/pages')->delete('/admin/pages/'.$other->id);
+
+    expect($page->fresh()->og_image_path)->toBeNull();
+    Illuminate\Support\Facades\Storage::disk('public')->assertMissing('seo/a.webp');
+    Illuminate\Support\Facades\Storage::disk('public')->assertMissing('seo/b.webp');
+});
+
+it('shows SEO errors inside the page dialog that failed', function () {
+    $this->actingAs($this->admin)->from('/admin/pages')
+        ->post('/admin/pages', validPage(['seo_title' => str_repeat('a', 71), 'meta_description' => str_repeat('b', 161), 'meta_keywords' => str_repeat('c', 256)]))
+        ->assertSessionHasErrorsIn('page-new', [
+            'seo_title' => 'Judul SEO maksimal 70 karakter.',
+            'meta_description' => 'Deskripsi SEO maksimal 160 karakter.',
+            'meta_keywords' => 'Kata kunci maksimal 255 karakter.',
+        ]);
+});
+
+it('sends the page dialog as multipart with the SEO fields', function () {
+    $this->actingAs($this->admin)->get('/admin/pages')
+        ->assertSee('enctype="multipart/form-data"', false)
+        ->assertSeeInOrder(['Judul SEO', 'Kosongkan untuk memakai judul halaman.', 'Deskripsi SEO', 'Kosongkan untuk memakai deskripsi situs.', 'Kata kunci', 'Gambar untuk dibagikan', 'Sembunyikan dari mesin pencari']);
+});

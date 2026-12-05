@@ -654,6 +654,7 @@ table { border-collapse: collapse; width: 100%; }
 .field--inline input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; }
 
 .form-grid { display: grid; gap: 14px; }
+.form-subtitle { margin: 6px 0 0; padding-top: 16px; border-top: 1px solid var(--line-soft); font-size: 15px; font-weight: 600; color: var(--ink); }
 .form-grid--2 > .field--full { grid-column: 1 / -1; }
 .form-grid--2 > .btn-pair, .form-grid--2 > .btn-row { grid-column: 1 / -1; }
 .form-grid > .btn-pair, .form-grid > .btn-row { margin-top: 4px; }

@@ -12,8 +12,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['title', 'slug', 'content', 'youtube_url', 'requires_signup', 'upsell_content', 'is_published', 'show_in_footer', 'sort_order', 'system_key'])]
+#[Fillable(['title', 'slug', 'content', 'youtube_url', 'requires_signup', 'upsell_content', 'is_published', 'show_in_footer', 'sort_order', 'system_key', 'seo_title', 'meta_description', 'meta_keywords', 'og_image_path', 'noindex'])]
 class Page extends Model
 {
     use HasFactory, HasSlug, HasSortOrder;
@@ -46,6 +47,7 @@ class Page extends Model
             'is_published' => 'boolean',
             'show_in_footer' => 'boolean',
             'requires_signup' => 'boolean',
+            'noindex' => 'boolean',
             'sort_order' => 'integer',
         ];
     }
@@ -73,6 +75,11 @@ class Page extends Model
     public function scopeLanding(Builder $query): Builder
     {
         return $query->whereNotNull('youtube_url');
+    }
+
+    public function ogImageUrl(): ?string
+    {
+        return $this->og_image_path ? Storage::disk('public')->url($this->og_image_path) : null;
     }
 
     public function videoId(): ?string
