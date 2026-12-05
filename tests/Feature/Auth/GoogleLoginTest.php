@@ -154,3 +154,23 @@ it('throttles and guards both Google routes', function (string $name) {
     expect(Illuminate\Support\Facades\Route::getRoutes()->getByName($name)?->gatherMiddleware())
         ->toContain('guest')->toContain('throttle:10,1,google-auth');
 })->with(['auth.google.redirect', 'auth.google.callback']);
+
+it('does not mark a changed email as verified when signing in through a linked Google account', function () {
+    $user = User::factory()->unverified()->create(['email' => 'alamat-baru@contoh.id', 'google_id' => 'google-123', 'password' => null]);
+    fakeGoogle(googleUser(['email' => 'sari@gmail.com']));
+
+    $this->get('/auth/google/callback')->assertRedirect();
+
+    $this->assertAuthenticatedAs($user);
+    expect($user->fresh()->email_verified_at)->toBeNull()
+        ->and($user->fresh()->email)->toBe('alamat-baru@contoh.id');
+});
+
+it('still marks the email verified when the linked Google account proves the same address', function () {
+    $user = User::factory()->unverified()->create(['email' => 'sari@contoh.id', 'google_id' => 'google-123', 'password' => null]);
+    fakeGoogle(googleUser(['email' => 'Sari@Contoh.id']));
+
+    $this->get('/auth/google/callback')->assertRedirect();
+
+    expect($user->fresh()->email_verified_at)->not->toBeNull();
+});

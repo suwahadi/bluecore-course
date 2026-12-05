@@ -26,9 +26,11 @@ class GoogleAuthService
                 ?? User::query()->where('email', $email)->first();
 
             if ($user !== null) {
+                $googleProvesEmail = Str::lower((string) $user->email) === $email;
+
                 $user->forceFill([
                     'google_id' => $googleId,
-                    'email_verified_at' => $user->email_verified_at ?? now(),
+                    'email_verified_at' => $user->email_verified_at ?? ($googleProvesEmail ? now() : null),
                 ])->save();
 
                 return [$user, false];
