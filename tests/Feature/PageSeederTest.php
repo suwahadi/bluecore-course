@@ -64,3 +64,21 @@ it('states that every purchase is final without a refund exception', function ()
         ->not->toContain('Pengecualian')
         ->not->toContain('7 hari sejak kamu melaporkannya');
 });
+
+it('describes Google sign in and Tag Manager in the seeded privacy policy, without email verification', function () {
+    expect(Database\Seeders\LegalPages::PRIVACY)
+        ->not->toContain('verifikasi email')
+        ->toContain('nomor telepon jika kamu mengisinya')
+        ->toContain('- Data dari Google, jika kamu masuk atau mendaftar dengan Google:')
+        ->toContain('- Memungkinkan kamu masuk dengan akun Google.')
+        ->toContain('- Google, untuk masuk dan mendaftar dengan akun Google, jika kamu memilih cara itu.')
+        ->toContain('- Google Tag Manager, Google Analytics, dan Meta Pixel,')
+        ->toContain('- Google Analytics, Meta Pixel, dan alat ukur lain yang dimuat lewat Google Tag Manager')
+        ->toContain('- Mencabut akses Bluecore Course dari akun Google-mu kapan saja');
+});
+
+it('keeps no translations for the removed email verification', function () {
+    $lines = json_decode(file_get_contents(lang_path('id.json')), true, flags: JSON_THROW_ON_ERROR);
+
+    expect($lines)->not->toHaveKeys(['Verify Email Address', 'Verify your email address', 'verification-link-sent', 'Please click the button below to verify your email address.']);
+});

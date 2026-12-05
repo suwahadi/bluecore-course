@@ -138,7 +138,6 @@
     "Payload Too Large": "Payload terlalu besar",
     "Payment Required": "Pembayaran Diperlukan",
     "Permanent Redirect": "Pengalihan permanen",
-    "Please click the button below to verify your email address.": "Silakan klik tombol di bawah untuk memverifikasi alamat surelmu.",
     "Precondition Failed": "Prasyarat Gagal",
     "Precondition Required": "Prasyarat diperlukan",
     "Preview": "Pratinjau",
@@ -217,8 +216,6 @@
     "Use Proxy": "Memakai Proxy",
     "User": "Pengguna",
     "Variant Also Negotiates": "Varian Juga Nego",
-    "Verify Email Address": "Verifikasi Alamat Surel",
-    "Verify your email address": "Verifikasi alamat emailmu",
     "View": "Tampilan",
     "View :name": "Lihat :name",
     "Web Server is Down": "Web server sedang turun",
@@ -230,6 +227,5 @@
     "password-updated": "Kata sandi diganti.",
     "profile-information-updated": "Profil disimpan.",
     "results": "hasil",
-    "to": "kepada",
-    "verification-link-sent": "Tautan verifikasi baru sudah dikirim ke emailmu."
+    "to": "kepada"
 }

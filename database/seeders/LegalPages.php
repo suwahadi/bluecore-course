@@ -69,7 +69,8 @@ Kebijakan Privasi ini menjelaskan data apa yang dikumpulkan Bluecore Course (cou
 
 ## Data yang kami kumpulkan
 
-- Data akun: nama, email, nomor telepon, dan kata sandi. Kata sandi disimpan dalam bentuk acak satu arah, sehingga tidak bisa dibaca siapa pun, termasuk kami.
+- Data akun: nama, email, nomor telepon jika kamu mengisinya, dan kata sandi. Kata sandi disimpan dalam bentuk acak satu arah, sehingga tidak bisa dibaca siapa pun, termasuk kami. Akun yang dibuat lewat Google tidak punya kata sandi sampai kamu mengaturnya di halaman Akun.
+- Data dari Google, jika kamu masuk atau mendaftar dengan Google: Google mengirimkan nama, alamat email, foto profil, dan ID akun Google-mu, beserta keterangan bahwa email itu sudah diverifikasi Google. Kami hanya menyimpan nama, email, dan ID akun Google untuk mengenali akunmu. Kami tidak pernah menerima kata sandi Google-mu.
 - Data pesanan: nomor pesanan, kursus yang dibeli, nominal, metode pembayaran, dan status pembayaran. Kami tidak menerima atau menyimpan nomor kartu, nomor rekening, atau PIN-mu, karena data tersebut diproses langsung oleh Duitku.
 - Data belajar: video yang sudah selesai, posisi terakhir video yang ditonton, dan waktu terakhir kursus dibuka.
 - Asal pendaftaran: apakah kamu mendaftar dari halaman video gratis, halaman kursus, atau langsung.
@@ -79,7 +80,8 @@ Kebijakan Privasi ini menjelaskan data apa yang dikumpulkan Bluecore Course (cou
 
 - Membuat dan mengelola akunmu.
 - Memproses pembelian dan membuka akses kursus.
-- Mengirim email yang berkaitan dengan akun dan pesanan, seperti verifikasi email, rincian pesanan, konfirmasi pembayaran, dan reset kata sandi.
+- Mengirim email yang berkaitan dengan akun dan pesanan, seperti rincian pesanan, konfirmasi pembayaran, dan reset kata sandi.
+- Memungkinkan kamu masuk dengan akun Google. Jika email Google-mu sama dengan email akun yang sudah terdaftar di Bluecore Course, keduanya dianggap satu akun yang sama.
 - Menyimpan progres belajar agar kamu bisa melanjutkan video dari menit terakhir.
 - Menjawab pertanyaan dan membantu kendalamu.
 - Menghubungi kamu lewat email atau WhatsApp tentang kursus Bluecore. Kamu bisa meminta kami berhenti kapan saja.
@@ -92,14 +94,15 @@ Kami tidak menjual data pribadimu. Data hanya dibagikan sejauh diperlukan kepada
 - Duitku, untuk memproses pembayaran.
 - Brevo, untuk mengirim email.
 - Google (YouTube), untuk memutar video. Video gratis memakai mode privasi YouTube.
-- Google Analytics dan Meta Pixel, untuk statistik kunjungan dan mengukur iklan, jika diaktifkan. Kami tidak mengirim nama, email, atau nomor teleponmu ke layanan ini.
+- Google, untuk masuk dan mendaftar dengan akun Google, jika kamu memilih cara itu.
+- Google Tag Manager, Google Analytics, dan Meta Pixel, untuk statistik kunjungan dan mengukur iklan, jika diaktifkan. Google Tag Manager memuat alat ukur yang kami pilih. Yang dikirim ke layanan ini adalah halaman yang dibuka dan aktivitas di situs, yaitu daftar, masuk, melihat kursus, membuka checkout, dan membeli (nomor pesanan, kursus, dan nominal). Kami tidak mengirim nama, email, atau nomor teleponmu ke layanan ini.
 - Hostinger, penyedia server tempat data disimpan.
 
 ## Cookie
 
 - Cookie sesi dan keamanan dipakai agar kamu tetap masuk dan formulir aman. Cookie ini wajib.
 - Cookie "Ingat saya" dipakai jika kamu mencentang pilihan itu saat masuk.
-- Google Analytics dan Meta Pixel dapat memasang cookie untuk statistik dan iklan. Kamu bisa menolaknya lewat pengaturan browser atau ekstensi pemblokir pelacak.
+- Google Analytics, Meta Pixel, dan alat ukur lain yang dimuat lewat Google Tag Manager dapat memasang cookie untuk statistik dan iklan. Kamu bisa menolaknya lewat pengaturan browser atau ekstensi pemblokir pelacak.
 
 ## Penyimpanan dan keamanan
 
@@ -120,6 +123,7 @@ Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, kamu 
 - Meminta salinan data pribadimu.
 - Meminta penghapusan data pribadi. Permintaan diproses paling lama 14 hari kerja. Setelah dihapus, kamu tidak bisa masuk lagi dan akses kursus ikut hilang. Data pesanan tetap disimpan tanpa nama, email, dan nomor teleponmu.
 - Menarik persetujuan untuk dihubungi tentang kursus Bluecore.
+- Mencabut akses Bluecore Course dari akun Google-mu kapan saja lewat pengaturan keamanan akun Google. Akunmu di Bluecore Course tetap ada. Atur kata sandi di halaman Akun agar kamu tetap bisa masuk dengan email dan kata sandi.
 
 Kirim permintaan ke support@bluecore.co.id dari email yang terdaftar di akunmu.
 
