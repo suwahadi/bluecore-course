@@ -21,7 +21,7 @@ class Page extends Model
     public const FOOTER_CACHE_KEY = 'footer_nav_pages';
 
     public const RESERVED_SLUGS = [
-        'account', 'admin', 'api', 'assets', 'build', 'checkout', 'contact', 'course', 'courses',
+        'account', 'admin', 'api', 'assets', 'auth', 'build', 'checkout', 'contact', 'course', 'courses',
         'demo', 'email', 'fonts', 'forgot-password', 'images', 'learn', 'livewire', 'login', 'logout',
         'my-courses', 'order', 'orders', 'payments', 'register', 'reset-password', 'storage', 'up',
         'user', 'verify-email',

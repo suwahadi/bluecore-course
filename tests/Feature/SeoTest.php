@@ -40,6 +40,7 @@ it('serves robots.txt from the app URL', function () {
         ->toContain("Disallow: /learn/\n")
         ->toContain("Disallow: /my-courses\n")
         ->toContain("Disallow: /payments/\n")
+        ->toContain("Disallow: /auth/\n")
         ->toContain('Sitemap: https://course.bluecore.co.id/sitemap.xml')
         ->and(file_exists(public_path('robots.txt')))->toBeFalse();
 });

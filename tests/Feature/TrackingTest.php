@@ -38,7 +38,7 @@ it('sends sign_up and CompleteRegistration once after registering, without perso
     $first = $this->get('/')->getContent();
     $second = $this->get('/')->getContent();
 
-    expect($first)->toContain("gtag('event', 'sign_up')")
+    expect($first)->toContain("gtag('event', 'sign_up', {\"method\":\"email\"})")
         ->toContain("fbq('track', 'CompleteRegistration')")
         ->and($second)->not->toContain('sign_up')->not->toContain('CompleteRegistration');
 
@@ -62,6 +62,17 @@ it('keeps the sign_up event until a page with the layout renders, even after red
         'password' => 'rahasia123', 'password_confirmation' => 'rahasia123', 'next' => '/forgot-password',
     ])->getContent();
 
-    expect($html)->toContain("gtag('event', 'sign_up')")
+    expect($html)->toContain("gtag('event', 'sign_up', {\"method\":\"email\"})")
         ->and($this->get('/')->getContent())->not->toContain('sign_up');
+});
+
+it('queues login with the email method after signing in, without a Pixel call', function () {
+    Settings::set(['ga4_measurement_id' => 'G-ABC123', 'meta_pixel_id' => '1234567890']);
+    App\Models\User::factory()->create(['email' => 'sari@contoh.id']);
+
+    $html = $this->followingRedirects()->post('/login', ['email' => 'sari@contoh.id', 'password' => 'password'])->getContent();
+
+    expect($html)->toContain("gtag('event', 'login', {\"method\":\"email\"})")
+        ->not->toContain("fbq('track', 'Login'")
+        ->not->toMatch('/^\s*;\s*$/m');
 });

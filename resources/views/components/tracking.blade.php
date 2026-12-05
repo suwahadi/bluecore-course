@@ -26,7 +26,9 @@
     fbq('init', {{ Js::from($pixel) }});
     fbq('track', 'PageView');
     @foreach ($events as $event)
-    {!! Tracking::pixelCall($event) !!};
+    @if ($pixelCall = Tracking::pixelCall($event))
+    {!! $pixelCall !!};
+    @endif
     @endforeach
 </script>
 @endif

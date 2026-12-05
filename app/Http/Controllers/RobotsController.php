@@ -6,7 +6,7 @@ use Illuminate\Http\Response;
 
 class RobotsController extends Controller
 {
-    private const DISALLOWED = ['/admin', '/account', '/orders', '/order/', '/learn/', '/my-courses', '/payments/'];
+    private const DISALLOWED = ['/admin', '/account', '/orders', '/order/', '/learn/', '/my-courses', '/payments/', '/auth/'];
 
     public function __invoke(): Response
     {

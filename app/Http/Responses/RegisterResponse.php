@@ -11,7 +11,7 @@ class RegisterResponse implements RegisterResponseContract
 
     public function toResponse($request)
     {
-        Tracking::push('sign_up');
+        Tracking::push('sign_up', ['method' => 'email']);
 
         return $this->redirectAfterAuth($request);
     }

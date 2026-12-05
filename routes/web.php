@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CourseController;
@@ -10,9 +11,9 @@ use App\Http\Controllers\MaterialDownloadController;
 use App\Http\Controllers\MyCourseController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
-use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\Payments\DuitkuCallbackController;
 use App\Http\Controllers\Payments\DuitkuReturnController;
+use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\EnsureScalarAuthInput;
@@ -41,6 +42,11 @@ Route::post('/contact', [ContactController::class, 'send'])->middleware('throttl
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::post('/payments/duitku/callback', DuitkuCallbackController::class)->middleware('throttle:60,1,duitku-callback')->name('payments.duitku.callback');
 Route::get('/robots.txt', RobotsController::class)->name('robots');
+
+Route::middleware(['guest', 'throttle:10,1,google-auth'])->group(function () {
+    Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('auth.google.callback');
+});
 
 Route::middleware(['guest', EnsureScalarAuthInput::class])->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');

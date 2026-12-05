@@ -23,6 +23,7 @@ class UserAnonymizer
                 'name' => "Pengguna dihapus #{$user->id}",
                 'email' => "deleted-{$user->id}@example.invalid",
                 'phone' => null,
+                'google_id' => null,
                 'password' => Str::random(64),
                 'email_verified_at' => null,
                 'remember_token' => null,

@@ -178,6 +178,7 @@ it('refuses a second grant and a missing reason', function () {
 it('removes personal data but keeps orders', function () {
     Log::spy();
     $user = User::factory()->create(['name' => 'Sari', 'phone' => '08123456789']);
+    $user->forceFill(['google_id' => 'google-123'])->save();
     $enrollment = Enrollment::factory()->for($user)->create();
     SegmentProgress::factory()->for($user)->create();
     $order = Order::factory()->paid()->for($user)->create();
@@ -191,6 +192,7 @@ it('removes personal data but keeps orders', function () {
         ->name->toBe("Pengguna dihapus #{$user->id}")
         ->email->toBe("deleted-{$user->id}@example.invalid")
         ->phone->toBeNull()
+        ->google_id->toBeNull()
         ->email_verified_at->toBeNull()
         ->password->not->toBe($oldHash)
         ->and($enrollment->fresh())->toBeNull()
